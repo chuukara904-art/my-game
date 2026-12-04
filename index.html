@@ -844,6 +844,167 @@
       display: none;
     }
 
+    /* プレイヤー名入力欄 */
+    .name-input-wrap {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .name-input-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(5, 10, 24, 0.88);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 221, 0, 0.35);
+    }
+
+    .name-input.error {
+      border-color: var(--magenta);
+      box-shadow: 0 0 14px var(--magenta-glow);
+    }
+
+    /* ランキングモーダル */
+    .rank-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rank-tab-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .rank-tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(0, 114, 255, 0.35));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+
+    .rank-tab-btn.cat.active {
+      background: linear-gradient(135deg, rgba(255, 221, 0, 0.25), rgba(255, 153, 0, 0.3));
+      border-color: var(--gold);
+      color: #fff6b3;
+      box-shadow: 0 0 12px rgba(255, 221, 0, 0.35);
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0 18px;
+      min-height: 180px;
+      max-height: 44vh;
+      overflow-y: auto;
+      text-align: left;
+      padding-right: 2px;
+    }
+
+    .ranking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ranking-row.me {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.55);
+    }
+
+    .ranking-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .ranking-pos {
+      width: 26px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ranking-pos.top1 { color: #ffdd00; font-size: 1.1rem; }
+    .ranking-pos.top2 { color: #e2e8f0; font-size: 1.05rem; }
+    .ranking-pos.top3 { color: #fb923c; font-size: 1.05rem; }
+
+    .ranking-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .ranking-name {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ranking-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .ranking-val {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ranking-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 36px 12px;
+      line-height: 1.6;
+    }
+
     @media (pointer: coarse) {
       .pc-only-hint {
         display: none !important;
@@ -968,9 +1129,17 @@
           </div>
         </div>
 
+        <div class="name-input-wrap">
+          <label class="name-input-label" for="player-name-input">👤 ランキングに載る名前（12文字まで）</label>
+          <input id="player-name-input" class="name-input" type="text" maxlength="12" placeholder="名前を入力（例：たろう）" autocomplete="nickname" />
+        </div>
+
         <div class="btn-stack">
           <button id="start-btn" class="btn btn-primary" type="button">▶ プレイ開始</button>
-          <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルールを見る</button>
+          <div class="btn-row">
+            <button id="start-rank-btn" class="btn btn-secondary" type="button">🏆 ランキング</button>
+            <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルール</button>
+          </div>
         </div>
         <p class="hint-small pc-only-hint">SPACE / ENTER キーでもスタートできます</p>
         <p class="hint-small mobile-only-hint">画面のどこでも指でドラッグして操作できます</p>
@@ -996,6 +1165,29 @@
           </div>
         </div>
         <button id="rule-close-btn" class="btn btn-primary" type="button">閉じる</button>
+      </div>
+    </div>
+
+    <!-- ランキングモーダル（オンライン / マイランキング × スコア部門 / 秒数部門） -->
+    <div id="ranking-overlay" class="overlay hidden" style="z-index: 36;">
+      <div class="card">
+        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 12px;">🏆 ランキング</h2>
+
+        <div class="rank-tabs">
+          <button id="tab-scope-online" class="rank-tab-btn active" type="button">🌐 オンライン</button>
+          <button id="tab-scope-my" class="rank-tab-btn" type="button">👤 マイランキング</button>
+        </div>
+
+        <div class="rank-tabs">
+          <button id="tab-cat-score" class="rank-tab-btn cat active" type="button">⚡ スコア部門</button>
+          <button id="tab-cat-time" class="rank-tab-btn cat" type="button">⏱️ 秒数部門</button>
+        </div>
+
+        <div id="ranking-list" class="ranking-list">
+          <div class="ranking-empty">読み込み中...</div>
+        </div>
+
+        <button id="ranking-close-btn" class="btn btn-primary" type="button">閉じる</button>
       </div>
     </div>
 
@@ -1034,6 +1226,7 @@
             <button id="save-img-btn" class="btn btn-secondary" type="button">📷 画像を保存</button>
             <button id="copy-text-btn" class="btn btn-secondary" type="button">📋 結果をコピー</button>
           </div>
+          <button id="over-rank-btn" class="btn btn-secondary" type="button">🏆 ランキングを見る</button>
           <div class="btn-row">
             <button id="over-rule-btn" class="btn btn-secondary" type="button">📖 ルール</button>
             <button id="over-home-btn" class="btn btn-secondary" type="button">🏠 ホーム</button>
@@ -1044,16 +1237,23 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     /**
      * 極限サバイバル（VOID SURVIVOR 日本語・ドーパミン特化版）
-     * - 10秒ごとの3%「奇跡のハート」抽選＆状態完全リセット
+     * - 10秒ごとの7%「奇跡のハート」抽選＆状態完全リセット
      * - 連続かすり上昇音階・超かすり(15%)・ボーナス結晶・FEVERパルスビート
      * - ボム発動時のスロー＆スコア粒子吸収・称号昇格・自己ベスト接近演出
-     * - スマホ快適操作（相対ドラッグ＋2本指タップボム）＆X/LINE/画像シェア対応
+     * - マイランキング＆オンラインランキング（スコア部門・秒数部門）対応
      */
     (function () {
       'use strict';
+
+      // GitHub Pages等でオンラインランキングを動かす場合は、Googleスプレッドシート連携(GAS)のURLをここに入力
+      const ONLINE_RANKING_API_URL = '';
 
       // =========================================
       // DOM要素の取得
@@ -1084,10 +1284,20 @@
       const startOverlay = document.getElementById('start-overlay');
       const gameoverOverlay = document.getElementById('gameover-overlay');
       const ruleOverlay = document.getElementById('rule-overlay');
+      const rankingOverlay = document.getElementById('ranking-overlay');
+      const playerNameInput = document.getElementById('player-name-input');
       const startBtn = document.getElementById('start-btn');
+      const startRankBtn = document.getElementById('start-rank-btn');
       const startRuleBtn = document.getElementById('start-rule-btn');
       const ruleCloseBtn = document.getElementById('rule-close-btn');
+      const rankingCloseBtn = document.getElementById('ranking-close-btn');
+      const tabScopeOnline = document.getElementById('tab-scope-online');
+      const tabScopeMy = document.getElementById('tab-scope-my');
+      const tabCatScore = document.getElementById('tab-cat-score');
+      const tabCatTime = document.getElementById('tab-cat-time');
+      const rankingListEl = document.getElementById('ranking-list');
       const hudHomeBtn = document.getElementById('hud-home-btn');
+      const overRankBtn = document.getElementById('over-rank-btn');
       const overRuleBtn = document.getElementById('over-rule-btn');
       const overHomeBtn = document.getElementById('over-home-btn');
       const retryBtn = document.getElementById('retry-btn');
@@ -1274,6 +1484,204 @@
       refreshBestUI();
 
       // =========================================
+      // ランキング管理（マイランキング & オンラインランキング）
+      // =========================================
+      const rankingState = {
+        playerName: '',
+        scope: 'online', // 'online' | 'my'
+        category: 'score', // 'score' | 'time'
+        onlineRecords: [],
+        myRecords: [],
+        db: null,
+        user: null,
+        appId: typeof __app_id !== 'undefined' ? __app_id : 'default-app-id',
+        cloudReady: false,
+        loadingOnline: false
+      };
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      async function initRankingSystem() {
+        // 環境側のクラウド設定がある場合は自動接続
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+
+            const user = auth.currentUser;
+            if (!user) return;
+
+            rankingState.db = db;
+            rankingState.user = user;
+            rankingState.cloudReady = true;
+
+            // オンラインランキング（全プレイヤー）を購読
+            const pubCol = collection(db, 'artifacts', rankingState.appId, 'public', 'data', 'rankings');
+            onSnapshot(pubCol, (snap) => {
+              const list = [];
+              snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+              rankingState.onlineRecords = list;
+              renderRankingList();
+            }, (err) => {
+              console.error('Online ranking listener error:', err);
+            });
+
+            // マイランキング（自分の記録）を購読
+            const myCol = collection(db, 'artifacts', rankingState.appId, 'users', user.uid, 'my_rankings');
+            onSnapshot(myCol, (snap) => {
+              const list = [];
+              snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+              rankingState.myRecords = list;
+              renderRankingList();
+            }, (err) => {
+              console.error('My ranking listener error:', err);
+            });
+          } catch (e) {
+            console.warn('Cloud ranking init skipped:', e);
+          }
+        } else if (ONLINE_RANKING_API_URL) {
+          fetchExternalOnlineRanking();
+        }
+      }
+
+      async function fetchExternalOnlineRanking() {
+        if (!ONLINE_RANKING_API_URL) return;
+        rankingState.loadingOnline = true;
+        renderRankingList();
+        try {
+          const res = await fetch(ONLINE_RANKING_API_URL);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            rankingState.onlineRecords = data;
+          }
+        } catch (e) {
+          console.warn('External ranking fetch failed:', e);
+        } finally {
+          rankingState.loadingOnline = false;
+          renderRankingList();
+        }
+      }
+
+      async function submitRankingRecord(scoreVal, timeVal, rankName) {
+        const record = {
+          name: rankingState.playerName || '名無しの生存者',
+          score: Math.round(scoreVal),
+          time: Number(timeVal.toFixed(2)),
+          rankName: rankName,
+          userId: rankingState.user ? rankingState.user.uid : 'local',
+          createdAt: Date.now()
+        };
+
+        // クラウド未接続時のフォールバックとしてメモリに即反映
+        if (!rankingState.cloudReady) {
+          rankingState.myRecords.push(record);
+          if (!ONLINE_RANKING_API_URL) {
+            rankingState.onlineRecords.push(record);
+          }
+        }
+
+        if (rankingState.cloudReady && rankingState.db && rankingState.user) {
+          try {
+            const pubCol = collection(rankingState.db, 'artifacts', rankingState.appId, 'public', 'data', 'rankings');
+            const myCol = collection(rankingState.db, 'artifacts', rankingState.appId, 'users', rankingState.user.uid, 'my_rankings');
+            await Promise.all([
+              addDoc(pubCol, record),
+              addDoc(myCol, record)
+            ]);
+          } catch (e) {
+            console.error('Failed to save ranking:', e);
+          }
+        } else if (ONLINE_RANKING_API_URL) {
+          try {
+            await fetch(ONLINE_RANKING_API_URL, {
+              method: 'POST',
+              body: JSON.stringify(record)
+            });
+            fetchExternalOnlineRanking();
+          } catch (e) {
+            console.warn('Failed to post external ranking:', e);
+          }
+        }
+      }
+
+      function renderRankingList() {
+        if (!rankingListEl) return;
+
+        if (rankingState.scope === 'online' && rankingState.loadingOnline) {
+          rankingListEl.innerHTML = '<div class="ranking-empty">読み込み中...</div>';
+          return;
+        }
+
+        const source = rankingState.scope === 'online'
+          ? rankingState.onlineRecords
+          : rankingState.myRecords;
+
+        if (!source || source.length === 0) {
+          const msg = rankingState.scope === 'online'
+            ? 'まだオンライン記録がありません。<br>最初の1位を狙おう！'
+            : 'まだ自分の記録がありません。<br>1回プレイするとここに記録されます！';
+          rankingListEl.innerHTML = `<div class="ranking-empty">${msg}</div>`;
+          return;
+        }
+
+        const sorted = [...source].sort((a, b) => {
+          if (rankingState.category === 'score') {
+            return (Number(b.score) || 0) - (Number(a.score) || 0);
+          }
+          return (Number(b.time) || 0) - (Number(a.time) || 0);
+        }).slice(0, 10);
+
+        const myUid = rankingState.user ? rankingState.user.uid : 'local';
+        rankingListEl.innerHTML = sorted.map((item, idx) => {
+          const pos = idx + 1;
+          const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `${pos}`;
+          const posClass = pos <= 3 ? `top${pos}` : '';
+          const isMe = (item.userId && item.userId === myUid) ||
+            (rankingState.playerName && item.name === rankingState.playerName);
+          const valText = rankingState.category === 'score'
+            ? `${(Number(item.score) || 0).toLocaleString()}点`
+            : `${(Number(item.time) || 0).toFixed(2)}秒`;
+          const subVal = rankingState.category === 'score'
+            ? `${(Number(item.time) || 0).toFixed(2)}秒 / ${escapeHtml(item.rankName || '見習い')}`
+            : `${(Number(item.score) || 0).toLocaleString()}点 / ${escapeHtml(item.rankName || '見習い')}`;
+
+          return `
+            <div class="ranking-row ${isMe ? 'me' : ''}">
+              <div class="ranking-left">
+                <div class="ranking-pos ${posClass}">${medal}</div>
+                <div class="ranking-info">
+                  <div class="ranking-name">${escapeHtml(item.name || '名無しの生存者')}</div>
+                  <div class="ranking-sub">${subVal}</div>
+                </div>
+              </div>
+              <div class="ranking-val">${valText}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openRankingModal() {
+        if (rankingState.scope === 'online' && !rankingState.cloudReady && ONLINE_RANKING_API_URL) {
+          fetchExternalOnlineRanking();
+        } else {
+          renderRankingList();
+        }
+        rankingOverlay.classList.remove('hidden');
+      }
+
+      // =========================================
       // ゲーム状態 & エンティティ配列
       // =========================================
       const state = {
@@ -1385,7 +1793,8 @@
 
       function showMainBanner(sub, main, isMiracle = false, duration = 1800) {
         if (bannerTimeout) clearTimeout(bannerTimeout);
-        bannerSub.textContent = sub;
+        bannerSub.textContent = sub || '';
+        bannerSub.style.display = sub ? 'block' : 'none';
         bannerMain.textContent = main;
         mainBanner.classList.toggle('miracle', isMiracle);
         mainBanner.classList.add('show');
@@ -1692,7 +2101,7 @@
         });
         state.rainbowFlash = 0.7;
         Sound.playMiracleSpawn();
-        showMainBanner('✨ 7%の奇跡当選！ ✨', '💖 奇跡のハート出現！今すぐ取れ！', true, 2400);
+        showMainBanner('', '奇跡のハートが出た！', true, 2200);
       }
 
       // =========================================
@@ -1866,6 +2275,18 @@
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
       function startGame() {
+        const rawName = (playerNameInput.value || '').trim();
+        if (!rawName && !rankingState.playerName) {
+          playerNameInput.classList.add('error');
+          playerNameInput.focus();
+          showSubToast('👤 ランキングに載る名前を入力してください！', false, 2200);
+          return;
+        }
+        if (rawName) {
+          rankingState.playerName = rawName.slice(0, 12);
+          playerNameInput.classList.remove('error');
+        }
+
         Sound.init();
         touchControl.activeId = null;
         state.mode = 'PLAYING';
@@ -1999,6 +2420,7 @@
         hudHomeBtn.classList.add('hidden');
         updateShareLinks();
         generateResultCard(isNewBest);
+        submitRankingRecord(state.score, state.elapsed, RANKS[state.rankIndex].name);
 
         setTimeout(() => {
           if (state.mode === 'GAMEOVER') {
@@ -2713,7 +3135,20 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+          if (e.code === 'Enter') {
+            e.preventDefault();
+            playerNameInput.blur();
+            if (state.mode === 'START') startGame();
+          }
+          return;
+        }
         if (e.code === 'Space' || e.code === 'Enter') {
+          if (!rankingOverlay.classList.contains('hidden')) {
+            e.preventDefault();
+            rankingOverlay.classList.add('hidden');
+            return;
+          }
           if (!ruleOverlay.classList.contains('hidden')) {
             e.preventDefault();
             ruleOverlay.classList.add('hidden');
@@ -2733,6 +3168,9 @@
       });
 
       // ボタン操作
+      playerNameInput.addEventListener('input', () => {
+        playerNameInput.classList.remove('error');
+      });
       startBtn.addEventListener('click', startGame);
       retryBtn.addEventListener('click', startGame);
       hudHomeBtn.addEventListener('click', (e) => {
@@ -2740,6 +3178,38 @@
         goHome();
       });
       overHomeBtn.addEventListener('click', goHome);
+
+      startRankBtn.addEventListener('click', openRankingModal);
+      overRankBtn.addEventListener('click', openRankingModal);
+      rankingCloseBtn.addEventListener('click', () => rankingOverlay.classList.add('hidden'));
+      rankingOverlay.addEventListener('click', (e) => {
+        if (e.target === rankingOverlay) rankingOverlay.classList.add('hidden');
+      });
+
+      tabScopeOnline.addEventListener('click', () => {
+        rankingState.scope = 'online';
+        tabScopeOnline.classList.add('active');
+        tabScopeMy.classList.remove('active');
+        renderRankingList();
+      });
+      tabScopeMy.addEventListener('click', () => {
+        rankingState.scope = 'my';
+        tabScopeMy.classList.add('active');
+        tabScopeOnline.classList.remove('active');
+        renderRankingList();
+      });
+      tabCatScore.addEventListener('click', () => {
+        rankingState.category = 'score';
+        tabCatScore.classList.add('active');
+        tabCatTime.classList.remove('active');
+        renderRankingList();
+      });
+      tabCatTime.addEventListener('click', () => {
+        rankingState.category = 'time';
+        tabCatTime.classList.add('active');
+        tabCatScore.classList.remove('active');
+        renderRankingList();
+      });
 
       startRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
       overRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
@@ -2820,6 +3290,7 @@
       window.onload = function () {
         Sound.loadMute();
         resizeCanvas();
+        initRankingSystem();
         lastTime = performance.now();
         requestAnimationFrame(loop);
       };

@@ -1698,10 +1698,26 @@
       // =========================================
       // シェア用テキスト & リンク更新 & リザルト画像生成
       // =========================================
+      // 公開URLを固定したい場合はここに入力（空のままなら現在のページURLを自動取得）
+      const GAME_URL = '';
+
+      function getGameUrl() {
+        if (GAME_URL) return GAME_URL;
+        try {
+          const href = window.location.href || '';
+          if (/^https?:\/\//i.test(href)) {
+            return window.location.origin + window.location.pathname;
+          }
+        } catch (_) {}
+        return '';
+      }
+
       function buildShareText() {
         const rankName = RANKS[state.rankIndex].name;
         const heartTxt = state.heartCount > 0 ? ` / 💖7%奇跡ハート×${state.heartCount}` : '';
-        return `ネオン耐久ゲーム「極限サバイバル」で ${state.elapsed.toFixed(2)}秒 生き残りました！（スコア: ${state.score.toLocaleString()}点 / 称号: ${rankName} / 最大${state.maxCombo}連続かすり${heartTxt}）🔥⚡\n#極限サバイバル #ブラウザゲーム`;
+        const gameUrl = getGameUrl();
+        const urlPart = gameUrl ? `\n👇プレイはこちら\n${gameUrl}` : '';
+        return `ネオン耐久ゲーム「極限サバイバル」で ${state.elapsed.toFixed(2)}秒 生き残りました！（スコア: ${state.score.toLocaleString()}点 / 称号: ${rankName} / 最大${state.maxCombo}連続かすり${heartTxt}）🔥⚡${urlPart}\n#極限サバイバル #ブラウザゲーム`;
       }
 
       function updateShareLinks() {

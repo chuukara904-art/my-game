@@ -38,18 +38,26 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
-      background-color: var(--bg-dark);
+      background-color: #000000;
       color: var(--text-main);
       font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     #game-wrap {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 95%;
+      height: 95%;
       overflow: hidden;
+      background-color: var(--bg-dark);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.9);
     }
 
     canvas {
@@ -68,13 +76,13 @@
       top: 0;
       left: 0;
       width: 100%;
-      padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      padding: max(8px, env(safe-area-inset-top)) 12px 6px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       pointer-events: none;
       z-index: 10;
-      gap: 8px;
+      gap: 6px;
     }
 
     .hud-col {
@@ -290,21 +298,21 @@
     /* 自己ベスト・ニアミス通知 */
     #best-approach {
       position: absolute;
-      top: 96px;
+      top: max(44px, calc(env(safe-area-inset-top) + 38px));
       left: 50%;
       transform: translateX(-50%);
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      background: rgba(255, 221, 0, 0.2);
+      background: rgba(255, 221, 0, 0.24);
       border: 1px solid var(--gold);
       color: #fff6b3;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 900;
       text-shadow: 0 0 10px var(--gold-glow);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s ease;
-      z-index: 12;
+      z-index: 55;
       white-space: nowrap;
     }
 
@@ -393,24 +401,24 @@
     ========================================= */
     #sub-toast {
       position: absolute;
-      top: max(122px, calc(env(safe-area-inset-top) + 108px));
+      top: max(8px, env(safe-area-inset-top));
       left: 50%;
       transform: translate(-50%, -8px);
-      padding: 8px 18px;
-      border-radius: 14px;
-      background: rgba(10, 18, 40, 0.95);
-      border: 1px solid rgba(0, 240, 255, 0.65);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(10, 18, 40, 0.94);
+      border: 1px solid rgba(0, 240, 255, 0.75);
       color: #e0f7ff;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 900;
-      line-height: 1.4;
+      line-height: 1.3;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.22s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.22s ease;
       z-index: 60;
       max-width: 92vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
 
     #sub-toast.show {
@@ -420,29 +428,29 @@
 
     #sub-toast.rankup {
       border-color: var(--gold);
-      background: rgba(32, 24, 4, 0.95);
+      background: rgba(32, 24, 4, 0.96);
       color: #fff6b3;
-      box-shadow: 0 0 18px rgba(255, 221, 0, 0.45);
+      box-shadow: 0 0 18px rgba(255, 221, 0, 0.5);
     }
 
-    /* 中央大バナー（ウェーブ警告・3%奇跡のハート・状態完全リセット） */
+    /* 中央大バナー（7%奇跡のハート・状態完全リセット：上部に寄せて視界を確保） */
     #main-banner {
       position: absolute;
-      top: 34%;
+      top: 22%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.8);
-      padding: 12px 26px;
-      border-radius: 14px;
-      background: rgba(255, 42, 133, 0.2);
+      padding: 8px 20px;
+      border-radius: 12px;
+      background: rgba(255, 42, 133, 0.22);
       border-top: 2px solid var(--magenta);
       border-bottom: 2px solid var(--magenta);
       text-align: center;
       pointer-events: none;
       opacity: 0;
-      z-index: 18;
+      z-index: 58;
       transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       backdrop-filter: blur(5px);
-      max-width: 92vw;
+      max-width: 90vw;
     }
 
     #main-banner.show {
@@ -479,18 +487,18 @@
     }
 
     /* =========================================
-       下部HUD（一掃ボムゲージ＆発動ボタン）
+       下部HUD（一掃ボムゲージ＆発動ボタン：下端にコンパクトに集約）
     ========================================= */
     .hud-bottom {
       position: absolute;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: max(6px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: min(92vw, 390px);
+      width: min(86vw, 330px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       z-index: 12;
       pointer-events: none;
     }
@@ -500,17 +508,17 @@
       background: rgba(8, 14, 32, 0.82);
       border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 999px;
-      padding: 4px;
+      padding: 3px;
       backdrop-filter: blur(6px);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
 
     .emp-bar-fill {
-      height: 12px;
+      height: 8px;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #0077ff, #00f0ff);
-      box-shadow: 0 0 12px var(--cyan-glow);
+      box-shadow: 0 0 10px var(--cyan-glow);
       transition: width 0.08s linear;
     }
 
@@ -533,15 +541,15 @@
     #emp-btn {
       pointer-events: auto;
       touch-action: manipulation;
-      min-height: 48px;
-      padding: 12px 26px;
+      min-height: 36px;
+      padding: 7px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(14, 22, 46, 0.85);
+      background: rgba(14, 22, 46, 0.86);
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -1130,8 +1138,8 @@
         </div>
 
         <div class="name-input-wrap">
-          <label class="name-input-label" for="player-name-input">👤 ランキングに載る名前（12文字まで）</label>
-          <input id="player-name-input" class="name-input" type="text" maxlength="12" placeholder="名前を入力（例：たろう）" autocomplete="nickname" />
+          <label class="name-input-label" for="player-name-input">👤 ランキングに載る名前（空欄なら「名無しさん」）</label>
+          <input id="player-name-input" class="name-input" type="text" maxlength="12" placeholder="未入力OK（名無しさん）" autocomplete="nickname" />
         </div>
 
         <div class="btn-stack">
@@ -1252,12 +1260,14 @@
     (function () {
       'use strict';
 
-      // GitHub Pages等でオンラインランキングを動かす場合は、Googleスプレッドシート連携(GAS)のURLをここに入力
-      const ONLINE_RANKING_API_URL = '';
+      // ▼▼▼ ここにGoogleスプレッドシート（Apps Script）のウェブアプリURLを貼り付け ▼▼▼
+      const ONLINE_RANKING_API_URL = 'https://script.google.com/macros/s/AKfycbx80_OnMlzV3SjFj0eLGn7Fx0wDjs7FtedEus7mN5ktT7uXtbG73AlJYaYu5ebuK2Xs/exec';
+      // ▲▲▲ 例: 'https://script.google.com/macros/s/AKfycb.../exec' ▲▲▲
 
       // =========================================
       // DOM要素の取得
       // =========================================
+      const gameWrap = document.getElementById('game-wrap');
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1468,6 +1478,7 @@
       // =========================================
       const KEY_BEST_TIME = 'void_survivor_best_time_jp';
       const KEY_BEST_SCORE = 'void_survivor_best_score_jp';
+      const KEY_MY_RANKINGS = 'void_survivor_my_rankings_jp';
 
       let bestTime = 0;
       let bestScore = 0;
@@ -1498,6 +1509,12 @@
         cloudReady: false,
         loadingOnline: false
       };
+
+      // GitHub Pages等でもマイランキングが消えないようlocalStorageから読み込み
+      try {
+        const savedMy = JSON.parse(localStorage.getItem(KEY_MY_RANKINGS) || '[]');
+        if (Array.isArray(savedMy)) rankingState.myRecords = savedMy;
+      } catch (_) {}
 
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (m) => ({
@@ -1576,7 +1593,7 @@
 
       async function submitRankingRecord(scoreVal, timeVal, rankName) {
         const record = {
-          name: rankingState.playerName || '名無しの生存者',
+          name: rankingState.playerName || '名無しさん',
           score: Math.round(scoreVal),
           time: Number(timeVal.toFixed(2)),
           rankName: rankName,
@@ -1584,9 +1601,16 @@
           createdAt: Date.now()
         };
 
-        // クラウド未接続時のフォールバックとしてメモリに即反映
+        // クラウド未接続時（GitHub Pages等）はlocalStorageにもマイランキングを保存
         if (!rankingState.cloudReady) {
           rankingState.myRecords.push(record);
+          if (rankingState.myRecords.length > 50) {
+            rankingState.myRecords = rankingState.myRecords.slice(-50);
+          }
+          try {
+            localStorage.setItem(KEY_MY_RANKINGS, JSON.stringify(rankingState.myRecords));
+          } catch (_) {}
+
           if (!ONLINE_RANKING_API_URL) {
             rankingState.onlineRecords.push(record);
           }
@@ -1607,6 +1631,7 @@
           try {
             await fetch(ONLINE_RANKING_API_URL, {
               method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(record)
             });
             fetchExternalOnlineRanking();
@@ -1662,7 +1687,7 @@
               <div class="ranking-left">
                 <div class="ranking-pos ${posClass}">${medal}</div>
                 <div class="ranking-info">
-                  <div class="ranking-name">${escapeHtml(item.name || '名無しの生存者')}</div>
+                  <div class="ranking-name">${escapeHtml(item.name || '名無しさん')}</div>
                   <div class="ranking-sub">${subVal}</div>
                 </div>
               </div>
@@ -1759,8 +1784,9 @@
       // =========================================
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        state.width = window.innerWidth;
-        state.height = window.innerHeight;
+        const rect = gameWrap.getBoundingClientRect();
+        state.width = Math.max(1, Math.floor(rect.width));
+        state.height = Math.max(1, Math.floor(rect.height));
         canvas.width = Math.floor(state.width * dpr);
         canvas.height = Math.floor(state.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2276,16 +2302,8 @@
       // =========================================
       function startGame() {
         const rawName = (playerNameInput.value || '').trim();
-        if (!rawName && !rankingState.playerName) {
-          playerNameInput.classList.add('error');
-          playerNameInput.focus();
-          showSubToast('👤 ランキングに載る名前を入力してください！', false, 2200);
-          return;
-        }
-        if (rawName) {
-          rankingState.playerName = rawName.slice(0, 12);
-          playerNameInput.classList.remove('error');
-        }
+        rankingState.playerName = rawName ? rawName.slice(0, 12) : '名無しさん';
+        playerNameInput.classList.remove('error');
 
         Sound.init();
         touchControl.activeId = null;
@@ -3062,8 +3080,11 @@
       canvas.addEventListener('mousemove', (e) => {
         if (state.mode !== 'PLAYING') return;
         if (performance.now() - lastTouchTime < 500) return;
-        player.targetX = Math.max(14, Math.min(state.width - 14, e.clientX));
-        player.targetY = Math.max(14, Math.min(state.height - 14, e.clientY));
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        player.targetX = Math.max(14, Math.min(state.width - 14, mx));
+        player.targetY = Math.max(14, Math.min(state.height - 14, my));
       });
 
       canvas.addEventListener('mousedown', (e) => {
@@ -3190,7 +3211,11 @@
         rankingState.scope = 'online';
         tabScopeOnline.classList.add('active');
         tabScopeMy.classList.remove('active');
-        renderRankingList();
+        if (!rankingState.cloudReady && ONLINE_RANKING_API_URL) {
+          fetchExternalOnlineRanking();
+        } else {
+          renderRankingList();
+        }
       });
       tabScopeMy.addEventListener('click', () => {
         rankingState.scope = 'my';

@@ -1022,25 +1022,59 @@
 
     /* プレイ中以外は常に画面下に確保される320x50広告専用バー */
     #ad-dock {
+      position: relative;
       flex: 0 0 54px;
       width: 100%;
       height: 54px;
       padding: 2px 0;
-      display: block;
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       background: #000000;
       overflow: hidden;
       z-index: 9999;
     }
 
     .ad-inner {
-      display: inline-block;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       width: 320px;
       height: 50px;
       max-width: 100%;
       overflow: hidden;
-      vertical-align: top;
       text-align: center;
+      transition: opacity 0.15s ease;
+    }
+
+    /* タイトル画面用広告とゲームオーバー画面用広告の表示切り替え */
+    #ad-slot-start {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    #ad-slot-gameover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body.is-gameover #ad-slot-start {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body.is-gameover #ad-slot-gameover {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
     }
 
     /* プレイ中はゲーム画面を最前面にし、広告関連要素をすべて完全非表示 */
@@ -1575,16 +1609,16 @@
         <div class="kanao-msg">すーみ</div>
         <div class="kanao-score-box">
           <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
-          <div class="kanao-score-val">1,000,000点</div>
-        </div>
-        <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
-      </div>
-    </div>
-  </div><!-- /#game-wrap -->
-
-  <!-- ▼ プレイ中以外は常時下に表示される320×50広告専用バー ▼ -->
+  <!-- ▼ プレイ中以外は常時下に表示される320×50広告専用バー（タイトル用／ゲームオーバー用） ▼ -->
   <div id="ad-dock">
-    <div class="ad-inner">
+    <!-- タイトル画面下用 -->
+    <div class="ad-inner" id="ad-slot-start">
+      <!-- admax -->
+      <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+      <!-- admax -->
+    </div>
+    <!-- ゲームオーバー画面下用 -->
+    <div class="ad-inner" id="ad-slot-gameover">
       <!-- admax -->
       <script src="https://adm.shinobi.jp/s/80f117d8d6ad00e6b87fc15963d3c132"></script>
       <!-- admax -->
@@ -2835,9 +2869,10 @@
       // =========================================
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
-      function setAdsVisible(visible) {
+      function setAdsVisible(visible, adSlotMode = 'start') {
         // 広告要素自身のインラインスタイル（width/height等）を壊さないようCSSクラスのみで制御
         document.body.classList.toggle('is-playing', !visible);
+        document.body.classList.toggle('is-gameover', visible && adSlotMode === 'gameover');
         requestAnimationFrame(resizeCanvas);
       }
 
@@ -2850,7 +2885,7 @@
 
         // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（全ランキング対象外）
         if (rankingState.playerName === '金尾') {
-          setAdsVisible(true);
+          setAdsVisible(true, 'start');
           touchControl.activeId = null;
           state.mode = 'START';
           state.score = 1000000;
@@ -2968,7 +3003,7 @@
       }
 
       function goHome() {
-        setAdsVisible(true);
+        setAdsVisible(true, 'start');
         touchControl.activeId = null;
         state.mode = 'START';
         orbs = [];
@@ -2989,7 +3024,7 @@
       }
 
       function triggerGameOver() {
-        setAdsVisible(true);
+        setAdsVisible(true, 'gameover');
         state.mode = 'GAMEOVER';
         state.gameoverLock = 0.45;
         state.displayScore = state.score;
@@ -4060,7 +4095,7 @@
       window.addEventListener('resize', resizeCanvas);
       Sound.loadMute();
       resizeCanvas();
-      setAdsVisible(true);
+      setAdsVisible(true, 'start');
       initRankingSystem();
       lastTime = performance.now();
       requestAnimationFrame(loop);

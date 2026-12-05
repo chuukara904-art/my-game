@@ -383,6 +383,7 @@
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 900;
+      white-space: nowrap;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1019,12 +1020,51 @@
       width: 100%;
       max-width: 320px;
       min-height: 50px;
+      max-height: 54px;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ad-slot:empty {
+      display: none;
+      margin: 0;
+      min-height: 0;
+    }
+
+    /* オーバーレイ広告が出た場合でも画面を圧迫しないようスリムに制限 */
+    body > *:not(#game-wrap):not(script):not(style) {
+      max-height: 56px !important;
+      overflow: hidden !important;
+    }
+
+    /* プレイ中はゲーム画面を最前面に固定し、広告要素をすべて画面外へ強制退避 */
+    body.is-playing #game-wrap {
+      position: relative;
+      z-index: 2147483647;
+    }
+
+    .overlay.hidden .ad-slot,
+    body.is-playing .ad-slot,
+    body.is-playing .ad-slot *,
+    body.is-playing .admax-ads,
+    body.is-playing [id*="admax"],
+    body.is-playing [class*="admax"],
+    body.is-playing [id*="shinobi"],
+    body.is-playing [class*="shinobi"],
+    body.is-playing > *:not(#game-wrap):not(script):not(style) {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+      max-height: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
+      transform: translateY(200vh) !important;
+      z-index: -9999 !important;
     }
 
     .ad-slot:empty {
@@ -2834,6 +2874,35 @@
       // =========================================
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
+      function setAdsVisible(visible) {
+        document.body.classList.toggle('is-playing', !visible);
+        const bodyChildren = Array.from(document.body.children);
+        for (const el of bodyChildren) {
+          if (el === gameWrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+          if (!visible) {
+            el.style.setProperty('display', 'none', 'important');
+            el.style.setProperty('visibility', 'hidden', 'important');
+            el.style.setProperty('opacity', '0', 'important');
+            el.style.setProperty('pointer-events', 'none', 'important');
+            el.style.setProperty('transform', 'translateY(200vh)', 'important');
+          } else {
+            el.style.removeProperty('display');
+            el.style.removeProperty('visibility');
+            el.style.removeProperty('opacity');
+            el.style.removeProperty('pointer-events');
+            el.style.removeProperty('transform');
+          }
+        }
+      }
+
+      // プレイ中に広告スクリプトが遅延で要素を追加・再表示しても即座に隠す監視
+      const adObserver = new MutationObserver(() => {
+        if (state.mode === 'PLAYING') {
+          setAdsVisible(false);
+        }
+      });
+      adObserver.observe(document.body, { childList: true, subtree: false });
+
       function startGame() {
         const rawName = (playerNameInput.value || '').trim();
         rankingState.playerName = rawName ? rawName.slice(0, 12) : '名無しさん';
@@ -2843,7 +2912,7 @@
 
         // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（全ランキング対象外）
         if (rankingState.playerName === '金尾') {
-          document.body.classList.remove('is-playing');
+          setAdsVisible(true);
           touchControl.activeId = null;
           state.mode = 'START';
           state.score = 1000000;
@@ -2863,7 +2932,7 @@
 
         touchControl.activeId = null;
         state.mode = 'PLAYING';
-        document.body.classList.add('is-playing');
+        setAdsVisible(false);
         state.isZuchan = (rankingState.playerName === 'ずーちゃん');
         state.elapsed = 0;
         state.difficultyTime = 0;
@@ -2961,7 +3030,7 @@
       }
 
       function goHome() {
-        document.body.classList.remove('is-playing');
+        setAdsVisible(true);
         touchControl.activeId = null;
         state.mode = 'START';
         orbs = [];
@@ -2982,7 +3051,7 @@
       }
 
       function triggerGameOver() {
-        document.body.classList.remove('is-playing');
+        setAdsVisible(true);
         state.mode = 'GAMEOVER';
         state.gameoverLock = 0.45;
         state.displayScore = state.score;

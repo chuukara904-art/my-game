@@ -1464,11 +1464,6 @@
           <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルール・操作方法</button>
         </div>
 
-        <!-- 開発者応援ボタン（OFUSE / Buy Me a Coffee） -->
-        <div class="support-wrap">
-          <a id="support-btn" class="btn-support" href="#" target="_blank" rel="noopener noreferrer">☕ 開発者を応援する</a>
-        </div>
-
         <p class="hint-small pc-only-hint">マウス移動で回避 / SPACE・クリックで一掃ボム</p>
         <p class="hint-small mobile-only-hint">画面ドラッグで移動 / 2本指タップで一掃ボム</p>
       </div>
@@ -1614,10 +1609,6 @@
       // ▼▼▼ ここにGoogleスプレッドシート（Apps Script）のウェブアプリURLを貼り付け ▼▼▼
       const ONLINE_RANKING_API_URL = 'https://script.google.com/macros/s/AKfycbx80_OnMlzV3SjFj0eLGn7Fx0wDjs7FtedEus7mN5ktT7uXtbG73AlJYaYu5ebuK2Xs/exec';
 
-      // ▼▼▼ ここに開発者応援ページ（OFUSE / Buy Me a Coffee等）のURLを貼り付け ▼▼▼
-      const SUPPORT_URL = '';
-      // ▲▲▲ 例: 'https://ofuse.me/あなたのID' や 'https://buymeacoffee.com/あなたのID' ▲▲▲
-
       // =========================================
       // DOM要素の取得
       // =========================================
@@ -1661,7 +1652,6 @@
       const skinGridEl = document.getElementById('skin-grid');
       const skinCloseBtn = document.getElementById('skin-close-btn');
       const startRuleBtn = document.getElementById('start-rule-btn');
-      const supportBtn = document.getElementById('support-btn');
       const ruleCloseBtn = document.getElementById('rule-close-btn');
       const rankingCloseBtn = document.getElementById('ranking-close-btn');
       const tabScopeOnline = document.getElementById('tab-scope-online');
@@ -1687,18 +1677,6 @@
       const resRankBadge = document.getElementById('res-rank-badge');
       const nearBestMsg = document.getElementById('near-best-msg');
       const resultCardPreview = document.getElementById('result-card-preview');
-
-      // 応援ボタンのリンク初期化
-      if (supportBtn) {
-        if (SUPPORT_URL) {
-          supportBtn.href = SUPPORT_URL;
-        } else {
-          supportBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            showSubToast('☕ 応援URLを設定するとここから支援ページが開きます！', false, 2800);
-          });
-        }
-      }
 
       // =========================================
       // 称号ランク定義（序盤からテンポよく昇格する15段階）

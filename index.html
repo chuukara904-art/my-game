@@ -50,14 +50,19 @@
       color: var(--text-main);
       font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', system-ui, -apple-system, sans-serif;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     #game-wrap {
       position: relative;
-      width: 95%;
-      height: 95%;
+      width: 96%;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 6px auto;
       overflow: hidden;
       background-color: var(--bg-dark);
       border-radius: 16px;
@@ -617,7 +622,7 @@
       background: rgba(4, 7, 18, 0.74);
       backdrop-filter: blur(8px);
       z-index: 25;
-      padding: 16px;
+      padding: 10px 12px;
       touch-action: pan-y;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
@@ -638,15 +643,15 @@
 
     .card {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
-      border-radius: 22px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 16px 16px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 240, 255, 0.16);
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 92vh;
+      max-height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
@@ -658,20 +663,21 @@
     }
 
     .title-logo {
-      font-size: 2.1rem;
+      font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       background: linear-gradient(135deg, #ffffff 0%, #00f0ff 55%, #ff2a85 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.5));
-      margin-bottom: 4px;
+      margin-bottom: 2px;
+      line-height: 1.2;
     }
 
     .subtitle {
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
       font-weight: 700;
     }
 
@@ -679,26 +685,26 @@
     .home-best-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .home-best-badge {
       background: rgba(255, 221, 0, 0.08);
       border: 1px solid rgba(255, 221, 0, 0.35);
-      border-radius: 14px;
-      padding: 10px 8px;
+      border-radius: 12px;
+      padding: 7px 8px;
     }
 
     .home-best-label {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: #ffe899;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .home-best-val {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--gold);
       text-shadow: 0 0 10px var(--gold-glow);
@@ -789,27 +795,27 @@
 
     /* プレイヤー名入力欄 */
     .name-input-wrap {
-      margin-bottom: 14px;
+      margin-bottom: 8px;
       text-align: left;
     }
 
     .name-input-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       color: #cbd5e1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .name-input {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
       border: 1px solid rgba(0, 240, 255, 0.4);
       background: rgba(5, 10, 26, 0.9);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       outline: none;
       user-select: text;
@@ -833,12 +839,19 @@
 
     /* 操作感度スライダー */
     .sens-wrap {
-      margin-bottom: 18px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
       text-align: left;
+    }
+
+    .sens-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
     }
 
     .sens-header {
@@ -907,22 +920,22 @@
     .btn-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
       border: none;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       cursor: pointer;
@@ -930,7 +943,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
@@ -980,7 +993,7 @@
 
     /* 開発者応援（投げ銭）ボタン */
     .support-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       justify-content: center;
     }
@@ -990,13 +1003,13 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 200, 60, 0.45);
       background: rgba(255, 190, 40, 0.12);
       color: #ffe899;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 900;
       text-decoration: none;
       cursor: pointer;
@@ -1014,28 +1027,26 @@
       transform: scale(0.96);
     }
 
-    /* プレイ前・ゲームオーバー後にだけ下に表示する専用広告バー */
+    /* プレイ中以外は常に画面下に確保される320x50広告専用バー */
     #ad-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: env(safe-area-inset-bottom, 0px);
+      flex: 0 0 auto;
       width: 100%;
+      min-height: 54px;
+      padding: 2px 0 4px;
       display: flex;
       justify-content: center;
-      align-items: flex-end;
+      align-items: center;
+      background: #000000;
       z-index: 9999;
-      pointer-events: none;
     }
 
-    #ad-dock > * {
-      pointer-events: auto;
-    }
-
-    /* プレイ前・ゲームオーバー画面のカードが下の広告と重ならないよう下に余白を確保 */
-    #start-overlay,
-    #gameover-overlay {
-      padding-bottom: 105px;
+    .ad-inner {
+      width: 320px;
+      min-height: 50px;
+      max-width: 100%;
+      display: block;
+      text-align: center;
+      margin: 0 auto;
     }
 
     /* プレイ中はゲーム画面を最前面にし、広告関連要素をすべて完全非表示 */
@@ -1068,115 +1079,7 @@
     }
 
     .hint-small {
-      margin-top: 12px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .mobile-only-hint {
-      display: none;
-    }
-
-    /* ランキングモーダル */
-    .rank-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .rank-tab-btn {
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .rank-tab-btn.active {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(0, 114, 255, 0.35));
-      border-color: var(--cyan);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
-    }
-
-    .rank-tab-btn.cat.active {
-      background: linear-gradient(135deg, rgba(255, 221, 0, 0.25), rgba(255, 153, 0, 0.3));
-      border-color: var(--gold);
-      color: #fff6b3;
-      box-shadow: 0 0 12px rgba(255, 221, 0, 0.35);
-    }
-
-    .ranking-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin: 12px 0 18px;
-      min-height: 180px;
-      max-height: 44vh;
-      overflow-y: auto;
-      text-align: left;
-      padding-right: 2px;
-    }
-
-    .ranking-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .ranking-row.me {
-      background: rgba(0, 240, 255, 0.12);
-      border-color: rgba(0, 240, 255, 0.55);
-    }
-
-    .ranking-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .ranking-pos {
-      width: 26px;
-      text-align: center;
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .ranking-pos.top1 { color: #ffdd00; font-size: 1.1rem; }
-    .ranking-pos.top2 { color: #e2e8f0; font-size: 1.05rem; }
-    .ranking-pos.top3 { color: #fb923c; font-size: 1.05rem; }
-
-    .ranking-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .ranking-name {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ranking-sub {
+      margin-top: 7px;
       font-size: 0.68rem;
       color: var(--text-muted);
       font-weight: 700;
@@ -1312,13 +1215,13 @@
 
     @media (max-width: 480px) {
       .time-value { font-size: 1.85rem; }
-      .title-logo { font-size: 1.75rem; }
+      .title-logo { font-size: 1.6rem; }
       .hud-left, .hud-right { min-width: 78px; }
       .mini-val { font-size: 0.92rem; }
       .banner-main { font-size: 1.15rem; }
-      .card { padding: 18px 14px; }
-      .btn { padding: 13px 14px; font-size: 0.92rem; }
-      .btn-retry-big { padding: 18px 16px; font-size: 1.12rem; }
+      .card { padding: 14px 13px; }
+      .btn { padding: 10px 12px; font-size: 0.88rem; }
+      .btn-retry-big { padding: 16px 16px; font-size: 1.1rem; }
     }
   </style>
 </head>
@@ -1574,13 +1477,13 @@
         <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
       </div>
     </div>
-  </div>
-
-  <!-- ▼ プレイ前・ゲームオーバー後にだけ表示される下部広告枠 ▼ -->
+  <!-- ▼ プレイ中以外は常時下に表示される320×50広告専用バー ▼ -->
   <div id="ad-dock">
-    <!-- admax -->
-    <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
-    <!-- admax -->
+    <div class="ad-inner">
+      <!-- admax -->
+      <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+      <!-- admax -->
+    </div>
   </div>
 
   <script type="module">
@@ -2898,6 +2801,7 @@
           const extraAds = document.querySelectorAll('#ad-dock, .admax-ads, [id*="admax"], [class*="admax"], [id*="shinobi"], [class*="shinobi"], iframe[src*="shinobi"]');
           extraAds.forEach(restoreSingleAdEl);
         }
+        requestAnimationFrame(resizeCanvas);
       }
 
       // プレイ中に広告スクリプトが遅延で要素を追加・属性変更しても即座に隠す監視

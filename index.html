@@ -1586,7 +1586,7 @@
   <div id="ad-dock">
     <div class="ad-inner">
       <!-- admax -->
-      <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+      <script src="https://adm.shinobi.jp/s/80f117d8d6ad00e6b87fc15963d3c132"></script>
       <!-- admax -->
     </div>
   </div>
@@ -2161,7 +2161,7 @@
             return (Number(b.score) || 0) - (Number(a.score) || 0);
           }
           return (Number(b.time) || 0) - (Number(a.time) || 0);
-        }).slice(0, 10);
+        }).slice(0, 50);
 
         const myUid = rankingState.user ? rankingState.user.uid : 'local';
         rankingListEl.innerHTML = sorted.map((item, idx) => {
@@ -2902,7 +2902,7 @@
         const onlineSorted = [...(rankingState.onlineRecords || [])]
           .filter((r) => (Number(r.score) || 0) > 0)
           .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-          .slice(0, 10)
+          .slice(0, 50)
           .map((r, idx) => ({
             rank: idx + 1,
             name: String(r.name || '名無しさん'),

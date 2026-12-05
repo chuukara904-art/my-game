@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>極限サバイバル - VOID SURVIVOR 日本語・ドーパミン特化版</title>
+  <meta property="og:title" content="極限サバイバル - VOID SURVIVOR" />
+  <meta property="og:description" content="指1本で弾幕をかわすネオン耐久ブラウザゲーム！7%の奇跡ハートとオンラインランキングに挑戦しよう！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chuukara904-art.github.io/my-game/" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet" />
@@ -622,6 +627,13 @@
       pointer-events: none;
     }
 
+    /* サブモーダル（ルール・スキン・ランキング）はゲームオーバー画面より常に前面に表示 */
+    #rule-overlay,
+    #skin-overlay,
+    #ranking-overlay {
+      z-index: 45;
+    }
+
     .card {
       width: 100%;
       max-width: 430px;
@@ -691,9 +703,9 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* リザルト画像プレビュー（スマホで長押し保存可能にする） */
+    /* リザルト画像プレビュー */
     .preview-wrap {
-      margin: 10px 0 6px;
+      margin: 10px 0 14px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(0, 240, 255, 0.4);
@@ -705,197 +717,77 @@
       display: block;
       width: 100%;
       height: auto;
-      user-select: auto;
-      -webkit-user-select: auto;
-      -webkit-touch-callout: default;
-      pointer-events: auto;
-    }
-
-    .img-hint {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 12px 14px;
-      font-size: 0.88rem;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: var(--cyan);
-    }
-
-    /* ルールモーダル */
-    .rule-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: #e2ecfc;
-      line-height: 1.5;
-    }
-
-    .rule-icon {
-      font-size: 1.15rem;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .guide-list {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    /* ゲームオーバー結果 */
-    .rank-title-badge {
-      display: inline-block;
-      padding: 6px 20px;
-      border-radius: 12px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      margin-bottom: 10px;
-      border: 2px solid var(--gold);
-      color: var(--gold);
-      background: rgba(255, 221, 0, 0.14);
-      box-shadow: 0 0 20px rgba(255, 221, 0, 0.35);
-    }
-
-    .new-best-pill {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff9900, #ffdd00);
-      color: #140d00;
-      font-size: 0.76rem;
-      font-weight: 900;
-      margin-bottom: 10px;
-      box-shadow: 0 0 16px var(--gold-glow);
-    }
-
-    .near-best-msg {
-      margin-bottom: 12px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(255, 42, 133, 0.16);
-      border: 1px solid rgba(255, 42, 133, 0.55);
-      color: #ffd1e6;
-      font-size: 0.84rem;
-      font-weight: 900;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .btn-stack {
+    /* リザルト画面のバッジ・メッセージ */
+    .new-best-pill {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9900, #ffdd00);
+      color: #140d00;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .rank-title-badge {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 221, 0, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .near-best-msg {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ff99c8;
+      margin-bottom: 6px;
+    }
+
+    /* ルール説明リスト */
+    .guide-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px 20px;
+      margin-bottom: 18px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      border: none;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      cursor: pointer;
+      padding: 14px;
+    }
+
+    .rule-item {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      touch-action: manipulation;
-      transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #dbe6f7;
+      line-height: 1.5;
     }
 
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #00e5ff 0%, #0066ff 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 22px rgba(0, 150, 255, 0.45);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.12);
-      box-shadow: 0 8px 28px var(--cyan-glow);
-    }
-
-    .btn-retry-big {
-      padding: 19px 22px;
-      font-size: 1.18rem;
-      letter-spacing: 0.08em;
-      border-radius: 16px;
-      box-shadow: 0 8px 28px rgba(0, 180, 255, 0.55), 0 0 18px rgba(0, 240, 255, 0.4);
-    }
-
-    .btn-share {
-      background: #0f1419;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 13px 12px;
-      font-size: 0.88rem;
-    }
-
-    .btn-share:hover {
-      background: #1b242e;
-      border-color: rgba(255, 255, 255, 0.5);
-    }
-
-    .btn-line {
-      background: #06c755;
-      color: #ffffff;
-      padding: 13px 12px;
-      font-size: 0.88rem;
-      box-shadow: 0 4px 16px rgba(6, 199, 85, 0.35);
-    }
-
-    .btn-line:hover {
-      filter: brightness(1.08);
-    }
-
-    .share-note {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin-top: -2px;
-    }
-
-    .hint-small {
-      margin-top: 10px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .mobile-only-hint {
-      display: none;
+    .rule-icon {
+      font-size: 1.05rem;
+      line-height: 1.3;
+      flex-shrink: 0;
     }
 
     /* プレイヤー名入力欄 */
     .name-input-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
@@ -903,44 +795,47 @@
       display: block;
       font-size: 0.72rem;
       font-weight: 900;
-      color: var(--cyan);
+      color: #cbd5e1;
       margin-bottom: 6px;
-      letter-spacing: 0.06em;
     }
 
     .name-input {
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      background: rgba(5, 10, 24, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background: rgba(5, 10, 26, 0.9);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.95rem;
-      font-weight: 900;
+      font-weight: 700;
       outline: none;
       user-select: text;
       -webkit-user-select: text;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .name-input::placeholder {
+      color: #64748b;
+    }
+
     .name-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(255, 221, 0, 0.35);
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
     }
 
     .name-input.error {
       border-color: var(--magenta);
-      box-shadow: 0 0 14px var(--magenta-glow);
+      box-shadow: 0 0 12px var(--magenta-glow);
     }
 
-    /* 操作感度スライダー（10段階） */
+    /* 操作感度スライダー */
     .sens-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(5, 10, 24, 0.72);
-      border: 1px solid rgba(0, 240, 255, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       text-align: left;
     }
 
@@ -948,31 +843,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .sens-label {
       font-size: 0.72rem;
       font-weight: 900;
-      color: var(--cyan);
-      letter-spacing: 0.06em;
+      color: #cbd5e1;
     }
 
     .sens-val {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 0 8px var(--gold-glow);
+      color: var(--cyan);
+      text-shadow: 0 0 8px var(--cyan-glow);
     }
 
     .sens-slider {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.28), rgba(0, 240, 255, 0.75));
       outline: none;
-      -webkit-appearance: none;
-      appearance: none;
       cursor: pointer;
     }
 
@@ -1005,6 +899,92 @@
       font-size: 0.62rem;
       color: var(--text-muted);
       font-weight: 700;
+    }
+
+    /* ボタンレイアウト & スタイル */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00e5ff 0%, #0072ff 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(0, 150, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 8px 26px rgba(0, 240, 255, 0.65);
+    }
+
+    .btn-retry-big {
+      padding: 18px 20px;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 28px rgba(0, 190, 255, 0.62);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2ecfc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--cyan);
+    }
+
+    .btn-share {
+      background: #0f1419;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-line {
+      background: #06c755;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(6, 199, 85, 0.4);
+    }
+
+    .hint-small {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mobile-only-hint {
+      display: none;
     }
 
     /* ランキングモーダル */
@@ -1448,12 +1428,11 @@
       <div class="card kanao-card">
         <div class="kanao-msg">すーみ</div>
         <div class="kanao-score-box">
-          <div class="kanao-score-label">特別スコア（マイランキング限定）</div>
+          <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
           <div class="kanao-score-val">1,000,000点</div>
         </div>
         <div class="btn-stack">
-          <button id="kanao-rank-btn" class="btn btn-primary" type="button">🏆 マイランキングを見る</button>
-          <button id="kanao-home-btn" class="btn btn-secondary" type="button">🏠 ホームへ戻る</button>
+          <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
         </div>
       </div>
     </div>
@@ -1471,7 +1450,6 @@
         <div class="preview-wrap">
           <img id="result-card-preview" alt="リザルトカード" />
         </div>
-        <p class="img-hint">※上の画像は長押しでも保存できます</p>
 
         <div class="btn-stack">
           <button id="retry-btn" class="btn btn-primary btn-retry-big" type="button">🔥 もう1回挑戦する！</button>
@@ -1555,7 +1533,6 @@
       const skinOverlay = document.getElementById('skin-overlay');
       const rankingOverlay = document.getElementById('ranking-overlay');
       const kanaoOverlay = document.getElementById('kanao-overlay');
-      const kanaoRankBtn = document.getElementById('kanao-rank-btn');
       const kanaoHomeBtn = document.getElementById('kanao-home-btn');
       const playerNameInput = document.getElementById('player-name-input');
       const sensitivitySlider = document.getElementById('sensitivity-slider');
@@ -2040,21 +2017,20 @@
           try {
             await fetch(ONLINE_RANKING_API_URL, {
               method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain' },
               body: JSON.stringify(record)
             });
-            fetchExternalOnlineRanking();
+            setTimeout(fetchExternalOnlineRanking, 1000);
           } catch (e) {
-            console.warn('Failed to post external ranking:', e);
+            console.warn('External ranking post failed:', e);
           }
         }
       }
 
       function renderRankingList() {
-        if (!rankingListEl) return;
-
         if (rankingState.scope === 'online' && rankingState.loadingOnline) {
-          rankingListEl.innerHTML = '<div class="ranking-empty">読み込み中...</div>';
+          rankingListEl.innerHTML = '<div class="ranking-empty">🌐 オンラインランキングを読み込み中...</div>';
           return;
         }
 
@@ -2591,8 +2567,8 @@
       // =========================================
       // シェア用テキスト & リンク更新 & リザルト画像生成
       // =========================================
-      // 公開URLを固定したい場合はここに入力（空のままなら現在のページURLを自動取得）
-      const GAME_URL = '';
+      // 公開URLを固定設定（X・LINE共有時に常にこのURLを添付）
+      const GAME_URL = 'https://chuukara904-art.github.io/my-game/';
 
       function getGameUrl() {
         if (GAME_URL) return GAME_URL;
@@ -2605,18 +2581,24 @@
         return '';
       }
 
-      function buildShareText() {
+      function buildShareText(includeUrl = true) {
         const rankName = RANKS[state.rankIndex].name;
         const heartTxt = state.heartCount > 0 ? ` / 💖7%奇跡ハート×${state.heartCount}` : '';
         const gameUrl = getGameUrl();
-        const urlPart = gameUrl ? `\n👇プレイはこちら\n${gameUrl}` : '';
+        const urlPart = (includeUrl && gameUrl) ? `\n👇プレイはこちらから！\n${gameUrl}` : '';
         return `ネオン耐久ゲーム「極限サバイバル」で ${state.elapsed.toFixed(2)}秒 生き残りました！（スコア: ${state.score.toLocaleString()}点 / 称号: ${rankName} / 最大${state.maxCombo}連続かすり${heartTxt}）🔥⚡${urlPart}\n#極限サバイバル #ブラウザゲーム`;
       }
 
       function updateShareLinks() {
-        const text = buildShareText();
-        shareBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
-        lineShareBtn.href = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
+        const gameUrl = getGameUrl();
+        const lineText = buildShareText(true);
+        if (gameUrl) {
+          const xText = `${buildShareText(false)}\n👇プレイはこちらから！`;
+          shareBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(gameUrl)}`;
+        } else {
+          shareBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(lineText)}`;
+        }
+        lineShareBtn.href = `https://line.me/R/share?text=${encodeURIComponent(lineText)}`;
       }
 
       async function copyTextToClipboard(text) {
@@ -2740,21 +2722,6 @@
         }, 'image/png');
       }
 
-      function downloadResultImage() {
-        if (!lastResultDataUrl) return false;
-        try {
-          const a = document.createElement('a');
-          a.href = lastResultDataUrl;
-          a.download = `kyokugen_survival_${state.score}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          return true;
-        } catch (_) {
-          return false;
-        }
-      }
-
       // =========================================
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
@@ -2765,7 +2732,7 @@
 
         Sound.init();
 
-        // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（マイランキング限定）
+        // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（全ランキング対象外）
         if (rankingState.playerName === '金尾') {
           touchControl.activeId = null;
           state.mode = 'START';
@@ -2781,7 +2748,6 @@
           gameoverOverlay.classList.add('hidden');
           ruleOverlay.classList.add('hidden');
           kanaoOverlay.classList.remove('hidden');
-          submitRankingRecord(1000000, 0, 'すーみ', true);
           return;
         }
 
@@ -3899,15 +3865,6 @@
         if (e.target === skinOverlay) skinOverlay.classList.add('hidden');
       });
 
-      kanaoRankBtn.addEventListener('click', () => {
-        rankingState.scope = 'my';
-        rankingState.category = 'score';
-        tabScopeMy.classList.add('active');
-        tabScopeOnline.classList.remove('active');
-        tabCatScore.classList.add('active');
-        tabCatTime.classList.remove('active');
-        openRankingModal();
-      });
       kanaoHomeBtn.addEventListener('click', goHome);
 
       muteBtn.addEventListener('click', (e) => {
@@ -3924,58 +3881,68 @@
             const parts = lastResultDataUrl.split(',');
             const bin = atob(parts[1]);
             const arr = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            for (let i = 0; i < bin.length; i++) {
+              arr[i] = bin.charCodeAt(i);
+            }
             blob = new Blob([arr], { type: 'image/png' });
             lastResultBlob = blob;
-          } catch (_) {}
+          } catch (_) {
+            return null;
+          }
         }
         if (!blob) return null;
-        return new File([blob], 'kyokugen_result.png', { type: 'image/png' });
+        try {
+          return new File([blob], 'void_survivor_result.png', { type: 'image/png' });
+        } catch (_) {
+          return null;
+        }
       }
 
-      // Xでポスト / LINEで送る：スマホ対応環境では画像＋文字の共有メニューを直接開き、非対応環境では通常リンクを開く
-      async function handleSocialShare(e, fallbackUrl) {
-        const shareText = buildShareText();
+      // LINE共有：対応スマホでは画像＋文字＋ゲームURLをまとめて共有、非対応環境はLINE共有URLを開く
+      async function shareLineWithImage(e, fallbackUrl) {
+        updateShareLinks();
+        const text = buildShareText(true);
         const file = getResultImageFile();
 
-        if (navigator.share && file && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-          e.preventDefault();
-          try {
-            await navigator.share({
-              text: shareText,
-              files: [file]
-            });
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-            // 共有APIが使えない環境（iframe制限等）はそのまま通常リンクへフォールバック
-            copyTextToClipboard(shareText);
+        if (navigator.share && file) {
+          const payload = { files: [file], text: text };
+
+          if (!navigator.canShare || navigator.canShare(payload)) {
+            e.preventDefault();
+            copyTextToClipboard(text);
+            try {
+              await navigator.share(payload);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
             window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
             return;
           }
         }
 
-        // PCブラウザ等：通常のX/LINEリンクを開きつつテキストもコピー
-        copyTextToClipboard(shareText);
+        // Web Share API非対応環境（PCブラウザなど）はリンク通りLINEを開く
+        copyTextToClipboard(text);
       }
 
-      shareBtn.addEventListener('click', (e) => {
-        handleSocialShare(e, shareBtn.href);
+      // X共有：共有シートを挟まず直接Xの投稿画面へ飛んで文字＋ゲームURLを入力
+      shareBtn.addEventListener('click', () => {
+        updateShareLinks();
+        copyTextToClipboard(buildShareText(true));
       });
 
       lineShareBtn.addEventListener('click', (e) => {
-        handleSocialShare(e, lineShareBtn.href);
+        updateShareLinks();
+        shareLineWithImage(e, lineShareBtn.href);
       });
 
-      // 初期化 & 起動
+      // 初期化 & 起動（ESモジュールはDOM読込後に実行されるため直接起動）
       window.addEventListener('resize', resizeCanvas);
-      window.onload = function () {
-        Sound.loadMute();
-        resizeCanvas();
-        initRankingSystem();
-        lastTime = performance.now();
-        requestAnimationFrame(loop);
-      };
+      Sound.loadMute();
+      resizeCanvas();
+      initRankingSystem();
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
     })();
   </script>
 </body>

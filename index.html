@@ -627,10 +627,11 @@
       pointer-events: none;
     }
 
-    /* サブモーダル（ルール・スキン・ランキング）はゲームオーバー画面より常に前面に表示 */
+    /* サブモーダル（ルール・スキン・ランキング・金尾画面）はゲームオーバー画面より常に前面に表示 */
     #rule-overlay,
     #skin-overlay,
-    #ranking-overlay {
+    #ranking-overlay,
+    #kanao-overlay {
       z-index: 45;
     }
 
@@ -976,6 +977,62 @@
       box-shadow: 0 4px 16px rgba(6, 199, 85, 0.4);
     }
 
+    /* 開発者応援（投げ銭）ボタン */
+    .support-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-support {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 200, 60, 0.45);
+      background: rgba(255, 190, 40, 0.12);
+      color: #ffe899;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-support:hover {
+      background: rgba(255, 190, 40, 0.24);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 221, 0, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-support:active {
+      transform: scale(0.96);
+    }
+
+    /* スマホ向けスリムバナー広告枠（320x50）※タグ未貼付時は自動で非表示 */
+    .ad-slot {
+      margin: 14px auto 0;
+      width: 100%;
+      max-width: 320px;
+      min-height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ad-slot:empty {
+      display: none;
+      margin: 0;
+      min-height: 0;
+    }
+
     .hint-small {
       margin-top: 12px;
       font-size: 0.72rem;
@@ -1304,7 +1361,7 @@
     <!-- サブ通知テロップ（昇格・10秒ごとの奇跡抽選など） -->
     <div id="sub-toast">✨ 10秒突破！ 7%抽選…</div>
 
-    <!-- 中央大バナー（7%奇跡のハート・状態リセット） -->
+    <!-- 中央大バナー（7%奇跡のハート・状態完全リセット） -->
     <div id="main-banner">
       <div class="banner-sub" id="banner-sub">警告</div>
       <div class="banner-main" id="banner-main">狙撃レーザー出現！</div>
@@ -1361,78 +1418,20 @@
           </div>
           <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルール・操作方法</button>
         </div>
+
+        <!-- 開発者応援ボタン（OFUSE / Buy Me a Coffee） -->
+        <div class="support-wrap">
+          <a id="support-btn" class="btn-support" href="#" target="_blank" rel="noopener noreferrer">☕ 開発者を応援する</a>
+        </div>
+
         <p class="hint-small pc-only-hint">マウス移動で回避 / SPACE・クリックで一掃ボム</p>
         <p class="hint-small mobile-only-hint">画面ドラッグで移動 / 2本指タップで一掃ボム</p>
-      </div>
-    </div>
 
-    <!-- ルール・操作説明モーダル -->
-    <div id="rule-overlay" class="overlay hidden">
-      <div class="card">
-        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:14px;">📖 ルール・操作方法</h2>
-        <div class="guide-list">
-          <div class="rule-item">
-            <span class="rule-icon">🕹️</span>
-            <span><strong>操作：</strong>PCはマウス移動、スマホは画面ドラッグで自機を動かして敵の弾・レーザーを避け続けよう！</span>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon">⚡</span>
-            <span><strong>かすり & FEVER：</strong>弾のギリギリを通ると「かすり」発生！8連続でスコア2倍の<strong>FEVER</strong>突入！</span>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon">💥</span>
-            <span><strong>一掃ボム（EMP）：</strong>ゲージ100%で発動可能！画面の敵をすべて消してスコア粒子として吸収！</span>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon">💎</span>
-            <span><strong>ボーナス結晶：</strong>取ると+500点＆ボム+18%！20%の確率で<strong>大当たり(+1,500点)</strong>！</span>
-          </div>
-          <div class="rule-item">
-            <span class="rule-icon">💖</span>
-            <span><strong>奇跡のハート：</strong>10秒ごとに7%で出現！取ると<strong>+5,000点＆3秒無敵＆危険度Lv.1にリセット</strong>！</span>
-          </div>
-        </div>
-        <button id="rule-close-btn" class="btn btn-primary" type="button">閉じる</button>
-      </div>
-    </div>
-
-    <!-- 自機スキン選択モーダル -->
-    <div id="skin-overlay" class="overlay hidden">
-      <div class="card">
-        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:6px;">🎨 自機スキン</h2>
-        <p class="subtitle" style="margin-bottom:8px;">条件を達成すると新しいスキンが解放されます</p>
-        <div id="skin-grid" class="skin-grid"></div>
-        <button id="skin-close-btn" class="btn btn-primary" type="button">閉じる</button>
-      </div>
-    </div>
-
-    <!-- ランキングモーダル -->
-    <div id="ranking-overlay" class="overlay hidden">
-      <div class="card">
-        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:12px;">🏆 ランキング TOP 10</h2>
-        <div class="rank-tabs">
-          <button id="tab-scope-online" class="rank-tab-btn active" type="button">🌐 オンライン</button>
-          <button id="tab-scope-my" class="rank-tab-btn" type="button">👤 マイランキング</button>
-        </div>
-        <div class="rank-tabs">
-          <button id="tab-cat-score" class="rank-tab-btn cat active" type="button">⚡ スコア部門</button>
-          <button id="tab-cat-time" class="rank-tab-btn cat" type="button">⏱️ 秒数部門</button>
-        </div>
-        <div id="ranking-list" class="ranking-list"></div>
-        <button id="ranking-close-btn" class="btn btn-primary" type="button">閉じる</button>
-      </div>
-    </div>
-
-    <!-- 隠しギミック：金尾専用オーバーレイ -->
-    <div id="kanao-overlay" class="overlay hidden">
-      <div class="card kanao-card">
-        <div class="kanao-msg">すーみ</div>
-        <div class="kanao-score-box">
-          <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
-          <div class="kanao-score-val">1,000,000点</div>
-        </div>
-        <div class="btn-stack">
-          <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
+        <!-- ▼ タイトル画面下部バナー広告枠（320x50） ▼ -->
+        <div class="ad-slot" id="ad-slot-start">
+          <!-- admax -->
+          <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+          <!-- admax -->
         </div>
       </div>
     </div>
@@ -1477,6 +1476,82 @@
           </div>
         </div>
         <p class="hint-small pc-only-hint">SPACE / ENTER キーで即リトライ</p>
+
+        <!-- ▼ リザルト画面最下部バナー広告枠（320x50） ▼ -->
+        <div class="ad-slot" id="ad-slot-over">
+          <!-- admax -->
+          <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+          <!-- admax -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ルール・操作方法モーダル -->
+    <div id="rule-overlay" class="overlay hidden">
+      <div class="card">
+        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 12px;">📖 ルール・操作方法</h2>
+        <div class="guide-list">
+          <div class="rule-item">
+            <span class="rule-icon">👆</span>
+            <span><strong>移動：</strong>スマホは画面ドラッグ（どこを触ってもOK）、PCはマウス移動で自機を操作。中央の白い小さなコアだけ当たり判定！</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">⚡</span>
+            <span><strong>かすり &amp; FEVER：</strong>敵弾のギリギリをかすめるとスコア＆ボムゲージ急上昇！8連続かすりで<strong>FEVER（スコア2倍）</strong>突入！</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💥</span>
+            <span><strong>一掃ボム（EMP）：</strong>ゲージ100%で発動（ボタン / 2本指タップ / SPACE・クリック）。全弾消去＋スコア粒子を大量吸収！</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💎</span>
+            <span><strong>ボーナス結晶：</strong>取ると+500点＆ボム+18%！20%の確率で<strong>大当たり（+1,500点＆ボム+35%）</strong>！</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💖</span>
+            <span><strong>7%の奇跡ハート：</strong>10秒ごとに7%で出現！取ると<strong>+5,000点・3秒無敵・危険度Lv.1に完全リセット</strong>！</span>
+          </div>
+        </div>
+        <button id="rule-close-btn" class="btn btn-primary" type="button">とじる</button>
+      </div>
+    </div>
+
+    <!-- 自機スキン選択モーダル -->
+    <div id="skin-overlay" class="overlay hidden">
+      <div class="card">
+        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 6px;">🎨 自機スキン</h2>
+        <p class="subtitle" style="margin-bottom: 8px;">条件を達成してネオンスキンを解放しよう！</p>
+        <div id="skin-grid" class="skin-grid"></div>
+        <button id="skin-close-btn" class="btn btn-primary" type="button">とじる</button>
+      </div>
+    </div>
+
+    <!-- ランキングモーダル -->
+    <div id="ranking-overlay" class="overlay hidden">
+      <div class="card">
+        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 12px;">🏆 ランキング</h2>
+        <div class="rank-tabs">
+          <button id="tab-scope-online" class="rank-tab-btn active" type="button">🌐 オンライン</button>
+          <button id="tab-scope-my" class="rank-tab-btn" type="button">👤 マイ記録</button>
+        </div>
+        <div class="rank-tabs">
+          <button id="tab-cat-score" class="rank-tab-btn cat active" type="button">⭐ スコア部門</button>
+          <button id="tab-cat-time" class="rank-tab-btn cat" type="button">⏱️ 生存時間部門</button>
+        </div>
+        <div id="ranking-list" class="ranking-list"></div>
+        <button id="ranking-close-btn" class="btn btn-primary" type="button">とじる</button>
+      </div>
+    </div>
+
+    <!-- 金尾専用ストップ画面 -->
+    <div id="kanao-overlay" class="overlay hidden">
+      <div class="card kanao-card">
+        <div class="kanao-msg">すーみ</div>
+        <div class="kanao-score-box">
+          <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
+          <div class="kanao-score-val">1,000,000点</div>
+        </div>
+        <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
       </div>
     </div>
   </div>
@@ -1498,7 +1573,10 @@
 
       // ▼▼▼ ここにGoogleスプレッドシート（Apps Script）のウェブアプリURLを貼り付け ▼▼▼
       const ONLINE_RANKING_API_URL = 'https://script.google.com/macros/s/AKfycbx80_OnMlzV3SjFj0eLGn7Fx0wDjs7FtedEus7mN5ktT7uXtbG73AlJYaYu5ebuK2Xs/exec';
-      // ▲▲▲ 例: 'https://script.google.com/macros/s/AKfycb.../exec' ▲▲▲
+
+      // ▼▼▼ ここに開発者応援ページ（OFUSE / Buy Me a Coffee等）のURLを貼り付け ▼▼▼
+      const SUPPORT_URL = '';
+      // ▲▲▲ 例: 'https://ofuse.me/あなたのID' や 'https://buymeacoffee.com/あなたのID' ▲▲▲
 
       // =========================================
       // DOM要素の取得
@@ -1543,6 +1621,7 @@
       const skinGridEl = document.getElementById('skin-grid');
       const skinCloseBtn = document.getElementById('skin-close-btn');
       const startRuleBtn = document.getElementById('start-rule-btn');
+      const supportBtn = document.getElementById('support-btn');
       const ruleCloseBtn = document.getElementById('rule-close-btn');
       const rankingCloseBtn = document.getElementById('ranking-close-btn');
       const tabScopeOnline = document.getElementById('tab-scope-online');
@@ -1568,6 +1647,18 @@
       const resRankBadge = document.getElementById('res-rank-badge');
       const nearBestMsg = document.getElementById('near-best-msg');
       const resultCardPreview = document.getElementById('result-card-preview');
+
+      // 応援ボタンのリンク初期化
+      if (supportBtn) {
+        if (SUPPORT_URL) {
+          supportBtn.href = SUPPORT_URL;
+        } else {
+          supportBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSubToast('☕ 応援URLを設定するとここから支援ページが開きます！', false, 2800);
+          });
+        }
+      }
 
       // =========================================
       // 称号ランク定義（序盤からテンポよく昇格する15段階）
@@ -2029,6 +2120,7 @@
       }
 
       function renderRankingList() {
+        if (!rankingListEl) return;
         if (rankingState.scope === 'online' && rankingState.loadingOnline) {
           rankingListEl.innerHTML = '<div class="ranking-empty">🌐 オンラインランキングを読み込み中...</div>';
           return;

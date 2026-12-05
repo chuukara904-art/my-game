@@ -138,6 +138,12 @@
       transform: scale(1.22);
     }
 
+    .mini-val.rolling {
+      color: var(--gold);
+      text-shadow: 0 0 14px var(--gold-glow);
+      transform: scale(1.14);
+    }
+
     .mini-val.gold {
       color: var(--gold);
       text-shadow: 0 0 10px var(--gold-glow);
@@ -431,6 +437,33 @@
       background: rgba(32, 24, 4, 0.96);
       color: #fff6b3;
       box-shadow: 0 0 18px rgba(255, 221, 0, 0.5);
+    }
+
+    #sub-toast.reach {
+      border-color: #00f0ff;
+      background: rgba(8, 24, 52, 0.96);
+      color: #ffffff;
+      animation: reachBlink 0.16s infinite alternate;
+    }
+
+    #sub-toast.reach-hot {
+      border-color: #ffdd00;
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.92), rgba(255, 180, 0, 0.92));
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.85), 0 0 14px rgba(255, 221, 0, 0.85);
+      animation: reachBlink 0.11s infinite alternate;
+    }
+
+    #sub-toast.rival {
+      border-color: #34d399;
+      background: rgba(6, 36, 28, 0.96);
+      color: #d1fae5;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+    }
+
+    @keyframes reachBlink {
+      from { filter: brightness(1); transform: translate(-50%, 0) scale(1); }
+      to { filter: brightness(1.35); transform: translate(-50%, 0) scale(1.04); }
     }
 
     /* 中央大バナー（7%奇跡のハート・状態完全リセット：上部に寄せて視界を確保） */
@@ -810,6 +843,14 @@
       box-shadow: 0 8px 28px var(--cyan-glow);
     }
 
+    .btn-retry-big {
+      padding: 19px 22px;
+      font-size: 1.18rem;
+      letter-spacing: 0.08em;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 180, 255, 0.55), 0 0 18px rgba(0, 240, 255, 0.4);
+    }
+
     .btn-share {
       background: #0f1419;
       color: #ffffff;
@@ -1013,6 +1054,109 @@
       line-height: 1.6;
     }
 
+    /* 金尾専用・大文字ストップ画面 */
+    .kanao-card {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 45px rgba(255, 221, 0, 0.45), 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .kanao-msg {
+      font-size: clamp(2.8rem, 11vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffdd00;
+      text-shadow: 0 0 18px rgba(255, 221, 0, 0.85), 0 0 32px rgba(255, 42, 133, 0.7);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .kanao-score-box {
+      background: rgba(255, 221, 0, 0.12);
+      border: 1px solid rgba(255, 221, 0, 0.55);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kanao-score-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #ffe899;
+      margin-bottom: 4px;
+    }
+
+    .kanao-score-val {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 16px var(--cyan-glow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 自機スキン選択モーダル */
+    .skin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 18px;
+      text-align: left;
+    }
+
+    .skin-card {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .skin-card:hover:not(.locked) {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    .skin-card.selected {
+      border-color: var(--gold);
+      background: rgba(255, 221, 0, 0.14);
+      box-shadow: 0 0 14px rgba(255, 221, 0, 0.35);
+    }
+
+    .skin-card.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .skin-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .skin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skin-cond {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .skin-card.selected .skin-cond {
+      color: #fff6b3;
+    }
+
     @media (pointer: coarse) {
       .pc-only-hint {
         display: none !important;
@@ -1030,6 +1174,7 @@
       .banner-main { font-size: 1.15rem; }
       .card { padding: 18px 14px; }
       .btn { padding: 13px 14px; font-size: 0.92rem; }
+      .btn-retry-big { padding: 18px 16px; font-size: 1.12rem; }
     }
   </style>
 </head>
@@ -1146,11 +1291,22 @@
           <button id="start-btn" class="btn btn-primary" type="button">▶ プレイ開始</button>
           <div class="btn-row">
             <button id="start-rank-btn" class="btn btn-secondary" type="button">🏆 ランキング</button>
-            <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルール</button>
+            <button id="start-skin-btn" class="btn btn-secondary" type="button">🎨 スキン</button>
           </div>
+          <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルールを見る</button>
         </div>
         <p class="hint-small pc-only-hint">SPACE / ENTER キーでもスタートできます</p>
         <p class="hint-small mobile-only-hint">画面のどこでも指でドラッグして操作できます</p>
+      </div>
+    </div>
+
+    <!-- スキン選択モーダル（実績解放） -->
+    <div id="skin-overlay" class="overlay hidden" style="z-index: 35;">
+      <div class="card">
+        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 4px;">🎨 自機スキン</h2>
+        <p class="subtitle" style="margin-bottom: 8px;">実績を達成して特別なオーラを解放しよう！</p>
+        <div id="skin-grid" class="skin-grid"></div>
+        <button id="skin-close-btn" class="btn btn-primary" type="button">閉じる</button>
       </div>
     </div>
 
@@ -1199,6 +1355,21 @@
       </div>
     </div>
 
+    <!-- 金尾専用・隠しオーバーレイ -->
+    <div id="kanao-overlay" class="overlay hidden" style="z-index: 38;">
+      <div class="card kanao-card">
+        <div class="kanao-msg">すーみ</div>
+        <div class="kanao-score-box">
+          <div class="kanao-score-label">特別スコア（マイランキング限定）</div>
+          <div class="kanao-score-val">1,000,000点</div>
+        </div>
+        <div class="btn-stack">
+          <button id="kanao-rank-btn" class="btn btn-primary" type="button">🏆 マイランキングを見る</button>
+          <button id="kanao-home-btn" class="btn btn-secondary" type="button">🏠 ホームへ戻る</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ゲームオーバー画面オーバーレイ -->
     <div id="gameover-overlay" class="overlay hidden">
       <div class="card">
@@ -1215,7 +1386,7 @@
         <p class="img-hint">※上の画像は長押しでも保存できます</p>
 
         <div class="btn-stack">
-          <button id="retry-btn" class="btn btn-primary" type="button">🔥 もう1回挑戦する！</button>
+          <button id="retry-btn" class="btn btn-primary btn-retry-big" type="button">🔥 もう1回挑戦する！</button>
           <div class="btn-row">
             <a id="share-btn" class="btn btn-share" href="#" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1231,10 +1402,9 @@
             </a>
           </div>
           <div class="btn-row">
-            <button id="save-img-btn" class="btn btn-secondary" type="button">📷 画像を保存</button>
-            <button id="copy-text-btn" class="btn btn-secondary" type="button">📋 結果をコピー</button>
+            <button id="over-skin-btn" class="btn btn-secondary" type="button">🎨 スキン</button>
+            <button id="over-rank-btn" class="btn btn-secondary" type="button">🏆 ランキング</button>
           </div>
-          <button id="over-rank-btn" class="btn btn-secondary" type="button">🏆 ランキングを見る</button>
           <div class="btn-row">
             <button id="over-rule-btn" class="btn btn-secondary" type="button">📖 ルール</button>
             <button id="over-home-btn" class="btn btn-secondary" type="button">🏠 ホーム</button>
@@ -1294,10 +1464,17 @@
       const startOverlay = document.getElementById('start-overlay');
       const gameoverOverlay = document.getElementById('gameover-overlay');
       const ruleOverlay = document.getElementById('rule-overlay');
+      const skinOverlay = document.getElementById('skin-overlay');
       const rankingOverlay = document.getElementById('ranking-overlay');
+      const kanaoOverlay = document.getElementById('kanao-overlay');
+      const kanaoRankBtn = document.getElementById('kanao-rank-btn');
+      const kanaoHomeBtn = document.getElementById('kanao-home-btn');
       const playerNameInput = document.getElementById('player-name-input');
       const startBtn = document.getElementById('start-btn');
       const startRankBtn = document.getElementById('start-rank-btn');
+      const startSkinBtn = document.getElementById('start-skin-btn');
+      const skinGridEl = document.getElementById('skin-grid');
+      const skinCloseBtn = document.getElementById('skin-close-btn');
       const startRuleBtn = document.getElementById('start-rule-btn');
       const ruleCloseBtn = document.getElementById('rule-close-btn');
       const rankingCloseBtn = document.getElementById('ranking-close-btn');
@@ -1307,14 +1484,13 @@
       const tabCatTime = document.getElementById('tab-cat-time');
       const rankingListEl = document.getElementById('ranking-list');
       const hudHomeBtn = document.getElementById('hud-home-btn');
+      const overSkinBtn = document.getElementById('over-skin-btn');
       const overRankBtn = document.getElementById('over-rank-btn');
       const overRuleBtn = document.getElementById('over-rule-btn');
       const overHomeBtn = document.getElementById('over-home-btn');
       const retryBtn = document.getElementById('retry-btn');
       const shareBtn = document.getElementById('share-btn');
       const lineShareBtn = document.getElementById('line-share-btn');
-      const saveImgBtn = document.getElementById('save-img-btn');
-      const copyTextBtn = document.getElementById('copy-text-btn');
       const muteBtn = document.getElementById('mute-btn');
       const iconOn = document.getElementById('icon-on');
       const iconOff = document.getElementById('icon-off');
@@ -1467,6 +1643,26 @@
           });
         },
 
+        playReachTick(isHot) {
+          this.playTone(isHot ? 1174.66 : 880, 'sine', 0.06, isHot ? 0.13 : 0.09, isHot ? 1480 : 990);
+        },
+
+        playRivalPass() {
+          [659.25, 880, 1318.51].forEach((n, i) => {
+            this.playTone(n, 'triangle', 0.18, 0.14, null, i * 0.05);
+          });
+        },
+
+        playSkinUnlock() {
+          [587.33, 739.99, 880, 1174.66].forEach((n, i) => {
+            this.playTone(n, 'sine', 0.22, 0.14, null, i * 0.06);
+          });
+        },
+
+        playScoreTick() {
+          this.playTone(1320 + Math.random() * 220, 'triangle', 0.032, 0.055);
+        },
+
         playGameOver() {
           this.playTone(210, 'sawtooth', 0.55, 0.22, 36);
           this.playTone(140, 'square', 0.45, 0.14, 28, 0.05);
@@ -1474,11 +1670,153 @@
       };
 
       // =========================================
-      // ローカルストレージ（自己ベスト保存）
+      // スマホ向け振動フィードバック（対応端末のみ安全に動作）
+      // =========================================
+      function vibrate(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
+      // =========================================
+      // ローカルストレージ（自己ベスト & 実績・自機スキン保存）
       // =========================================
       const KEY_BEST_TIME = 'void_survivor_best_time_jp';
       const KEY_BEST_SCORE = 'void_survivor_best_score_jp';
       const KEY_MY_RANKINGS = 'void_survivor_my_rankings_jp';
+      const KEY_SKIN_STATS = 'void_survivor_skin_stats_jp';
+
+      const SKINS = [
+        {
+          id: 'cyan',
+          name: 'ネオンシアン',
+          color: '#00f0ff',
+          trail: '#00f0ff',
+          condText: '初期解放',
+          check: () => true
+        },
+        {
+          id: 'gold',
+          name: '黄金コア',
+          color: '#ffdd00',
+          trail: '#fbbf24',
+          condText: '20秒生存 または 5,000点達成',
+          check: (st) => st.maxTime >= 20 || st.maxScore >= 5000
+        },
+        {
+          id: 'thunder',
+          name: '雷撃スパーク',
+          color: '#a855f7',
+          trail: '#c084fc',
+          condText: '10連続かすり達成',
+          check: (st) => st.maxCombo >= 10
+        },
+        {
+          id: 'sakura',
+          name: '桜吹雪',
+          color: '#ff7eb6',
+          trail: '#fbcfe8',
+          condText: '通算5回プレイ',
+          check: (st) => st.plays >= 5
+        },
+        {
+          id: 'inferno',
+          name: '深紅インフェルノ',
+          color: '#ff3b5c',
+          trail: '#fb923c',
+          condText: '50秒生存（危険度MAX到達）',
+          check: (st) => st.maxTime >= 50
+        },
+        {
+          id: 'rainbow',
+          name: '虹色オーラ',
+          color: 'rainbow',
+          trail: 'rainbow',
+          condText: '奇跡のハートを1回取得',
+          check: (st) => st.totalHearts >= 1
+        }
+      ];
+
+      let skinStats = {
+        plays: 0,
+        maxTime: 0,
+        maxScore: 0,
+        maxCombo: 0,
+        totalHearts: 0,
+        selectedSkin: 'cyan',
+        unlocked: ['cyan']
+      };
+
+      try {
+        const savedSkin = JSON.parse(localStorage.getItem(KEY_SKIN_STATS) || 'null');
+        if (savedSkin && typeof savedSkin === 'object') {
+          skinStats = { ...skinStats, ...savedSkin };
+          if (!Array.isArray(skinStats.unlocked)) skinStats.unlocked = ['cyan'];
+        }
+      } catch (_) {}
+
+      function saveSkinStats() {
+        try {
+          localStorage.setItem(KEY_SKIN_STATS, JSON.stringify(skinStats));
+        } catch (_) {}
+      }
+
+      function getActiveSkin() {
+        return SKINS.find((s) => s.id === skinStats.selectedSkin) || SKINS[0];
+      }
+
+      function checkSkinUnlocks(notify = true) {
+        const newlyUnlocked = [];
+        for (const sk of SKINS) {
+          if (!skinStats.unlocked.includes(sk.id) && sk.check(skinStats)) {
+            skinStats.unlocked.push(sk.id);
+            newlyUnlocked.push(sk);
+          }
+        }
+        if (newlyUnlocked.length > 0) {
+          saveSkinStats();
+          if (notify) {
+            Sound.playSkinUnlock();
+            showSubToast(`🎨 新スキン解放！【${newlyUnlocked[0].name}】`, 'rankup', 3000);
+          }
+        }
+      }
+
+      function renderSkinModal() {
+        if (!skinGridEl) return;
+        skinGridEl.innerHTML = SKINS.map((sk) => {
+          const unlocked = skinStats.unlocked.includes(sk.id);
+          const selected = skinStats.selectedSkin === sk.id;
+          const dotStyle = sk.color === 'rainbow'
+            ? 'background: linear-gradient(135deg, #ff3cac, #ffdd00, #00f0ff); box-shadow: 0 0 10px #ffdd00;'
+            : `background: ${sk.color}; box-shadow: 0 0 10px ${sk.color};`;
+          const statusTxt = selected ? '✅ 装備中' : (unlocked ? 'タップで装備' : `🔒 ${sk.condText}`);
+          return `
+            <div class="skin-card ${selected ? 'selected' : ''} ${unlocked ? '' : 'locked'}" data-skin-id="${sk.id}">
+              <div class="skin-head">
+                <span class="skin-dot" style="${dotStyle}"></span>
+                <span>${escapeHtml(sk.name)}</span>
+              </div>
+              <div class="skin-cond">${escapeHtml(statusTxt)}</div>
+            </div>
+          `;
+        }).join('');
+
+        skinGridEl.querySelectorAll('.skin-card:not(.locked)').forEach((el) => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-skin-id');
+            if (id && skinStats.unlocked.includes(id)) {
+              skinStats.selectedSkin = id;
+              saveSkinStats();
+              Sound.init();
+              Sound.playCrystal();
+              renderSkinModal();
+            }
+          });
+        });
+      }
 
       let bestTime = 0;
       let bestScore = 0;
@@ -1486,6 +1824,9 @@
         bestTime = parseFloat(localStorage.getItem(KEY_BEST_TIME) || '0') || 0;
         bestScore = parseInt(localStorage.getItem(KEY_BEST_SCORE) || '0', 10) || 0;
       } catch (_) {}
+      skinStats.maxTime = Math.max(skinStats.maxTime, bestTime);
+      skinStats.maxScore = Math.max(skinStats.maxScore, bestScore);
+      checkSkinUnlocks(false);
 
       function refreshBestUI() {
         hudBest.textContent = bestTime.toFixed(2) + '秒';
@@ -1591,7 +1932,7 @@
         }
       }
 
-      async function submitRankingRecord(scoreVal, timeVal, rankName) {
+      async function submitRankingRecord(scoreVal, timeVal, rankName, myOnly = false) {
         const record = {
           name: rankingState.playerName || '名無しさん',
           score: Math.round(scoreVal),
@@ -1611,23 +1952,27 @@
             localStorage.setItem(KEY_MY_RANKINGS, JSON.stringify(rankingState.myRecords));
           } catch (_) {}
 
-          if (!ONLINE_RANKING_API_URL) {
+          if (!myOnly && !ONLINE_RANKING_API_URL) {
             rankingState.onlineRecords.push(record);
           }
         }
 
         if (rankingState.cloudReady && rankingState.db && rankingState.user) {
           try {
-            const pubCol = collection(rankingState.db, 'artifacts', rankingState.appId, 'public', 'data', 'rankings');
             const myCol = collection(rankingState.db, 'artifacts', rankingState.appId, 'users', rankingState.user.uid, 'my_rankings');
-            await Promise.all([
-              addDoc(pubCol, record),
-              addDoc(myCol, record)
-            ]);
+            if (myOnly) {
+              await addDoc(myCol, record);
+            } else {
+              const pubCol = collection(rankingState.db, 'artifacts', rankingState.appId, 'public', 'data', 'rankings');
+              await Promise.all([
+                addDoc(pubCol, record),
+                addDoc(myCol, record)
+              ]);
+            }
           } catch (e) {
             console.error('Failed to save ranking:', e);
           }
-        } else if (ONLINE_RANKING_API_URL) {
+        } else if (!myOnly && ONLINE_RANKING_API_URL) {
           try {
             await fetch(ONLINE_RANKING_API_URL, {
               method: 'POST',
@@ -1716,6 +2061,8 @@
         elapsed: 0,
         difficultyTime: 0, // 奇跡のハート取得で0にリセットされる内部難易度タイマー
         score: 0,
+        displayScore: 0, // ドラムロール加算用の表示スコア
+        scoreRollSoundTimer: 0,
         combo: 0,
         maxCombo: 0,
         comboTimer: 0,
@@ -1727,6 +2074,15 @@
         nextHeartCheck: 10,
         heartCount: 0,
         invulnTimer: 0,
+        isZuchan: false,
+        beatBestNotified: false,
+        reachTimer: 0,
+        reachTickTimer: 0,
+        reachMilestone: 0,
+        reachWin: false,
+        reachHot: false,
+        rivals: [],
+        nextRivalIdx: -1,
         hitstopTimer: 0,
         slowMoTimer: 0,
         shakeTime: 0,
@@ -1807,10 +2163,14 @@
       // =========================================
       // UI通知ヘルパー
       // =========================================
-      function showSubToast(text, isRankUp = false, duration = 2600) {
+      function showSubToast(text, variant = false, duration = 2600) {
         if (toastTimeout) clearTimeout(toastTimeout);
         subToast.textContent = text;
-        subToast.classList.toggle('rankup', isRankUp);
+        subToast.classList.remove('rankup', 'reach', 'reach-hot', 'rival');
+        if (variant === true || variant === 'rankup') subToast.classList.add('rankup');
+        else if (variant === 'reach') subToast.classList.add('reach');
+        else if (variant === 'reach-hot') subToast.classList.add('reach-hot');
+        else if (variant === 'rival') subToast.classList.add('rival');
         subToast.classList.add('show');
         toastTimeout = setTimeout(() => {
           subToast.classList.remove('show');
@@ -1864,7 +2224,6 @@
       function addScore(amount, withPop = false) {
         const mult = state.isFever ? 2 : 1;
         state.score += Math.round(amount * mult);
-        hudScore.textContent = state.score.toLocaleString();
         if (withPop) {
           hudScore.classList.add('pop');
           if (scorePopTimer) clearTimeout(scorePopTimer);
@@ -1926,11 +2285,13 @@
         const midX = (player.x + x) * 0.5;
         const midY = (player.y + y) * 0.5;
         if (isSuper) {
+          vibrate(25);
           state.hitstopTimer = 0.025;
           triggerShake(5, 0.12);
           spawnParticles(midX, midY, '#ffdd00', 14, 1.1);
           spawnFloatText(midX, midY - 14, '超かすり!! +3倍', '#ffdd00', 17);
         } else {
+          vibrate(10);
           spawnParticles(midX, midY, '#00f0ff', 6, 0.7);
           spawnFloatText(midX, midY - 10, 'かすり!', '#7df9ff', 13);
         }
@@ -1951,7 +2312,15 @@
       }
 
       function triggerEMP() {
-        if (state.mode !== 'PLAYING' || state.empCharge < 100) return;
+        if (state.mode !== 'PLAYING') return;
+
+        // 隠しギミック：「ずーちゃん」モード中はボム操作で即死
+        if (state.isZuchan) {
+          triggerGameOver();
+          return;
+        }
+
+        if (state.empCharge < 100) return;
 
         state.empCharge = 0;
         state.invulnTimer = Math.max(state.invulnTimer, 0.9);
@@ -1959,6 +2328,7 @@
         state.flashAlpha = 0.55;
         state.flashColor = '#00f0ff';
         triggerShake(12, 0.32);
+        vibrate([40, 20, 60]);
         Sound.playEMP();
 
         shockwaves.push({
@@ -1996,12 +2366,15 @@
 
       function triggerMiracleReset(hx, hy) {
         state.heartCount += 1;
+        skinStats.totalHearts += 1;
+        checkSkinUnlocks(true);
         state.difficultyTime = 0;
         state.threatLevel = 1;
         state.invulnTimer = 3.0;
         state.rainbowFlash = 1.0;
         state.slowMoTimer = 0.3;
         triggerShake(14, 0.4);
+        vibrate([40, 20, 60]);
         Sound.playMiraclePickup();
 
         orbs.forEach((o) => spawnParticles(o.x, o.y, '#ff66cc', 5, 0.8));
@@ -2306,11 +2679,36 @@
         playerNameInput.classList.remove('error');
 
         Sound.init();
+
+        // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（マイランキング限定）
+        if (rankingState.playerName === '金尾') {
+          touchControl.activeId = null;
+          state.mode = 'START';
+          state.score = 1000000;
+          state.displayScore = 1000000;
+          hudScore.textContent = '1,000,000';
+          Sound.playJackpot();
+          triggerShake(12, 0.35);
+          state.flashAlpha = 0.45;
+          state.flashColor = '#ffdd00';
+          spawnParticles(state.width / 2, state.height / 2, '#ffdd00', 30, 1.4);
+          startOverlay.classList.add('hidden');
+          gameoverOverlay.classList.add('hidden');
+          ruleOverlay.classList.add('hidden');
+          kanaoOverlay.classList.remove('hidden');
+          submitRankingRecord(1000000, 0, 'すーみ', true);
+          return;
+        }
+
         touchControl.activeId = null;
         state.mode = 'PLAYING';
+        state.isZuchan = (rankingState.playerName === 'ずーちゃん');
         state.elapsed = 0;
         state.difficultyTime = 0;
         state.score = 0;
+        state.displayScore = 0;
+        state.scoreRollSoundTimer = 0;
+        hudScore.classList.remove('rolling');
         state.combo = 0;
         state.maxCombo = 0;
         state.comboTimer = 0;
@@ -2322,8 +2720,32 @@
         state.nextHeartCheck = 10;
         state.heartCount = 0;
         state.invulnTimer = 1.0;
+        state.beatBestNotified = false;
+        state.reachTimer = 0;
+        state.reachTickTimer = 0;
+        state.reachMilestone = 0;
+        state.reachWin = false;
+        state.reachHot = false;
         state.hitstopTimer = 0;
         state.slowMoTimer = 0;
+
+        // オンラインランキングから「ライバル突破」目標リストを構築（スコア昇順に並べて下位から順に撃破）
+        const onlineSorted = [...(rankingState.onlineRecords || [])]
+          .filter((r) => (Number(r.score) || 0) > 0)
+          .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
+          .slice(0, 10)
+          .map((r, idx) => ({
+            rank: idx + 1,
+            name: String(r.name || '名無しさん'),
+            score: Number(r.score) || 0
+          }))
+          .reverse();
+        state.rivals = onlineSorted;
+        state.nextRivalIdx = onlineSorted.length > 0 ? 0 : -1;
+
+        skinStats.plays += 1;
+        saveSkinStats();
+        checkSkinUnlocks(false);
         state.shakeTime = 0;
         state.flashAlpha = 0;
         state.rainbowFlash = 0;
@@ -2368,7 +2790,12 @@
         startOverlay.classList.add('hidden');
         gameoverOverlay.classList.add('hidden');
         ruleOverlay.classList.add('hidden');
+        kanaoOverlay.classList.add('hidden');
         hudHomeBtn.classList.remove('hidden');
+
+        if (state.isZuchan) {
+          showSubToast('🛡️ ずーちゃん無敵モード！（ボムを押すと終了 / ランキング対象外）', true, 3000);
+        }
       }
 
       function goHome() {
@@ -2386,6 +2813,7 @@
         hudHomeBtn.classList.add('hidden');
         gameoverOverlay.classList.add('hidden');
         ruleOverlay.classList.add('hidden');
+        kanaoOverlay.classList.add('hidden');
         startOverlay.classList.remove('hidden');
         refreshBestUI();
       }
@@ -2393,7 +2821,11 @@
       function triggerGameOver() {
         state.mode = 'GAMEOVER';
         state.gameoverLock = 0.45;
+        state.displayScore = state.score;
+        hudScore.textContent = state.score.toLocaleString();
+        hudScore.classList.remove('rolling');
         touchControl.activeId = null;
+        vibrate([60, 30, 90]);
         Sound.playGameOver();
         triggerShake(16, 0.45);
         state.flashAlpha = 0.65;
@@ -2403,15 +2835,22 @@
 
         const prevBestTime = bestTime;
         let isNewBest = false;
-        if (state.elapsed > bestTime) {
-          bestTime = state.elapsed;
-          isNewBest = true;
-          try { localStorage.setItem(KEY_BEST_TIME, bestTime.toFixed(2)); } catch (_) {}
-        }
-        if (state.score > bestScore) {
-          bestScore = state.score;
-          isNewBest = true;
-          try { localStorage.setItem(KEY_BEST_SCORE, String(bestScore)); } catch (_) {}
+        if (!state.isZuchan) {
+          if (state.elapsed > bestTime) {
+            bestTime = state.elapsed;
+            isNewBest = true;
+            try { localStorage.setItem(KEY_BEST_TIME, bestTime.toFixed(2)); } catch (_) {}
+          }
+          if (state.score > bestScore) {
+            bestScore = state.score;
+            isNewBest = true;
+            try { localStorage.setItem(KEY_BEST_SCORE, String(bestScore)); } catch (_) {}
+          }
+          skinStats.maxTime = Math.max(skinStats.maxTime, state.elapsed);
+          skinStats.maxScore = Math.max(skinStats.maxScore, state.score);
+          skinStats.maxCombo = Math.max(skinStats.maxCombo, state.maxCombo);
+          saveSkinStats();
+          checkSkinUnlocks(true);
         }
         refreshBestUI();
 
@@ -2438,7 +2877,9 @@
         hudHomeBtn.classList.add('hidden');
         updateShareLinks();
         generateResultCard(isNewBest);
-        submitRankingRecord(state.score, state.elapsed, RANKS[state.rankIndex].name);
+        if (!state.isZuchan) {
+          submitRankingRecord(state.score, state.elapsed, RANKS[state.rankIndex].name);
+        }
 
         setTimeout(() => {
           if (state.mode === 'GAMEOVER') {
@@ -2490,19 +2931,82 @@
         if (state.mode !== 'PLAYING') return;
 
         state.elapsed += dt;
-        state.difficultyTime += dt;
+        // 危険度Lv.5（50秒）到達時点で難易度の上昇をストップ
+        state.difficultyTime = Math.min(50, state.difficultyTime + dt);
         if (state.invulnTimer > 0) state.invulnTimer = Math.max(0, state.invulnTimer - dt);
 
         hudTime.textContent = state.elapsed.toFixed(2) + '秒';
         addScore(dt * 45);
 
+        // スコアの「ドラムロール加算」演出（大当たりや奇跡ハート等の大量得点時に高速回転）
+        const scoreDiff = state.score - state.displayScore;
+        if (scoreDiff > 0) {
+          if (scoreDiff >= 25) {
+            const step = Math.max(scoreDiff * Math.min(1, rawDt * 10), 2200 * rawDt);
+            state.displayScore = Math.min(state.score, state.displayScore + step);
+            hudScore.classList.add('rolling');
+            state.scoreRollSoundTimer -= rawDt;
+            if (scoreDiff >= 120 && state.scoreRollSoundTimer <= 0) {
+              state.scoreRollSoundTimer = 0.045;
+              Sound.playScoreTick();
+            }
+          } else {
+            state.displayScore = state.score;
+            hudScore.classList.remove('rolling');
+          }
+          hudScore.textContent = Math.floor(state.displayScore).toLocaleString();
+        } else {
+          hudScore.classList.remove('rolling');
+        }
+
+        // 自己ベスト更新の瞬間（金色オーラ発動＆上部通知）
+        if (!state.isZuchan && bestTime > 3 && state.elapsed > bestTime && !state.beatBestNotified) {
+          state.beatBestNotified = true;
+          Sound.playRankUp();
+          vibrate([25, 20, 40]);
+          state.flashAlpha = Math.max(state.flashAlpha, 0.25);
+          state.flashColor = '#ffdd00';
+          spawnParticles(player.x, player.y, '#ffdd00', 22, 1.3);
+          showSubToast('🎉 自己ベスト更新中！！金色オーラ発動！', 'rankup', 2600);
+        }
+
+        // ランキング「ライバル撃破」リアルタイム判定（画面上部のスリム通知のみ使用）
+        let rivalApproachText = '';
+        if (!state.isZuchan && state.nextRivalIdx >= 0 && state.nextRivalIdx < state.rivals.length) {
+          let passedRival = null;
+          while (state.nextRivalIdx < state.rivals.length && state.score > state.rivals[state.nextRivalIdx].score) {
+            passedRival = state.rivals[state.nextRivalIdx];
+            state.nextRivalIdx++;
+          }
+          if (passedRival) {
+            Sound.playRivalPass();
+            vibrate([20, 15, 35]);
+            state.flashAlpha = Math.max(state.flashAlpha, 0.2);
+            state.flashColor = '#34d399';
+            spawnParticles(player.x, player.y, '#34d399', 14, 1.1);
+            showSubToast(`🏆 ランキング ${passedRival.rank}位 突破!!（${passedRival.name}さん撃破）`, 'rival', 2400);
+          }
+          if (state.nextRivalIdx < state.rivals.length) {
+            const nextRival = state.rivals[state.nextRivalIdx];
+            const diffScore = Math.ceil(nextRival.score - state.score);
+            if (diffScore > 0 && diffScore <= 600) {
+              rivalApproachText = `🔥 あと${diffScore}点で【${nextRival.name}】(${nextRival.rank}位)突破！`;
+            }
+          }
+        }
+
+        // 上部スリム接近表示（自己ベスト接近 or ライバル接近を邪魔にならず切り替え）
         if (bestTime > 5 && state.elapsed < bestTime && (bestTime - state.elapsed) <= 5.0) {
           bestApproach.textContent = `🔥 自己ベストまであと ${(bestTime - state.elapsed).toFixed(1)}秒！`;
+          bestApproach.classList.add('show');
+        } else if (rivalApproachText) {
+          bestApproach.textContent = rivalApproachText;
           bestApproach.classList.add('show');
         } else {
           bestApproach.classList.remove('show');
         }
 
+        // 称号昇格チェック
         for (let i = RANKS.length - 1; i >= 0; i--) {
           if (state.elapsed >= RANKS[i].time && i > state.rankIndex) {
             state.rankIndex = i;
@@ -2518,8 +3022,7 @@
             state.flashColor = rObj.color;
             triggerShake(4.5, 0.14);
             spawnParticles(player.x, player.y, rObj.color, 18, 1.2);
-            spawnFloatText(player.x, player.y - 36, `👑 昇格！${rObj.name} +${rObj.bonus}`, rObj.color, 18);
-            showSubToast(`👑 称号昇格！【${rObj.name}】(+${rObj.bonus}点 & ボム+15%)`, true, 2400);
+            showSubToast(`🎖️ 称号昇格！【${rObj.name}】 +${rObj.bonus}点 & ボム+15%`, 'rankup', 2600);
             break;
           }
         }
@@ -2530,23 +3033,46 @@
         if (nextRank) {
           const span = Math.max(0.1, nextRank.time - curRank.time);
           const pct = Math.max(0, Math.min(100, ((state.elapsed - curRank.time) / span) * 100));
-          const rem = Math.max(0, nextRank.time - state.elapsed);
-          rankProgressFill.style.width = pct + '%';
-          rankNextLabel.textContent = `次: ${nextRank.name} まで ${rem.toFixed(1)}秒`;
-          rankNextLabel.classList.toggle('soon', rem <= 2.0);
+          const remain = Math.max(0, nextRank.time - state.elapsed);
+          rankProgressFill.style.width = pct.toFixed(1) + '%';
+          rankNextLabel.textContent = `次: ${nextRank.name} まで ${remain.toFixed(1)}秒`;
+          rankNextLabel.classList.toggle('soon', remain <= 2.5);
         } else {
           rankProgressFill.style.width = '100%';
-          rankNextLabel.textContent = '✨ 最高称号に到達！';
+          rankNextLabel.textContent = '✨ 最高称号到達！';
           rankNextLabel.classList.add('soon');
         }
 
-        if (state.elapsed >= state.nextHeartCheck) {
-          const milestone = state.nextHeartCheck;
+        // 10秒ごとの7%奇跡抽選：0.85秒のリーチ（タメ）演出を上部トーストで実行
+        if (state.elapsed >= state.nextHeartCheck && state.reachTimer <= 0) {
+          state.reachMilestone = state.nextHeartCheck;
           state.nextHeartCheck += 10;
-          if (Math.random() < 0.07) {
-            spawnMiracleHeart();
-          } else {
-            showSubToast(`⏱️ ${milestone}秒突破！ 7%抽選… 次の10秒へ！`, false, 2000);
+          state.reachWin = Math.random() < 0.07;
+          // 当選時は100%激アツ、ハズレでも25%で期待度高のフェイク演出
+          state.reachHot = state.reachWin || Math.random() < 0.25;
+          state.reachTimer = 0.85;
+          state.reachTickTimer = 0;
+          showSubToast(
+            state.reachHot ? `🔥 ${state.reachMilestone}秒突破！ 奇跡抽選【激アツ!!】` : `🎰 ${state.reachMilestone}秒突破！ 7%奇跡抽選中...`,
+            state.reachHot ? 'reach-hot' : 'reach',
+            1000
+          );
+        }
+
+        if (state.reachTimer > 0) {
+          state.reachTimer -= dt;
+          state.reachTickTimer -= dt;
+          if (state.reachTickTimer <= 0 && state.reachTimer > 0.12) {
+            state.reachTickTimer = state.reachHot ? 0.11 : 0.15;
+            Sound.playReachTick(state.reachHot);
+          }
+          if (state.reachTimer <= 0) {
+            if (state.reachWin) {
+              vibrate([30, 20, 50]);
+              spawnMiracleHeart();
+            } else {
+              showSubToast(`⏱️ ${state.reachMilestone}秒突破！ 次の10秒へ！`, false, 1600);
+            }
           }
         }
 
@@ -2641,7 +3167,7 @@
           }
 
           const dist = Math.hypot(player.x - o.x, player.y - o.y);
-          if (state.invulnTimer <= 0 && dist < player.coreR + o.r) {
+          if (!state.isZuchan && state.invulnTimer <= 0 && dist < player.coreR + o.r) {
             triggerGameOver();
             return;
           }
@@ -2661,7 +3187,7 @@
             triggerShake(4, 0.1);
           } else if (l.phase === 'FIRE') {
             const dist = l.isHoriz ? Math.abs(player.y - l.pos) : Math.abs(player.x - l.pos);
-            if (state.invulnTimer <= 0 && dist < player.coreR + l.width * 0.5) {
+            if (!state.isZuchan && state.invulnTimer <= 0 && dist < player.coreR + l.width * 0.5) {
               triggerGameOver();
               return;
             }
@@ -2687,7 +3213,7 @@
           s.life -= dt;
 
           const dist = Math.hypot(player.x - s.x, player.y - s.y);
-          if (state.invulnTimer <= 0 && dist < player.coreR + s.r * 0.8) {
+          if (!state.isZuchan && state.invulnTimer <= 0 && dist < player.coreR + s.r * 0.8) {
             triggerGameOver();
             return;
           }
@@ -2735,6 +3261,7 @@
             // 20%の確率で「大当たり！黄金結晶」ジャックポット発生（変動比率強化）
             const isJackpot = Math.random() < 0.2;
             if (isJackpot) {
+              vibrate(25);
               Sound.playJackpot();
               addScore(1500, true);
               state.empCharge = Math.min(100, state.empCharge + 35);
@@ -2970,12 +3497,21 @@
         }
 
         if (state.mode !== 'GAMEOVER') {
+          const activeSkin = getActiveSkin();
+          const skinPrimary = activeSkin.color === 'rainbow'
+            ? `hsl(${(nowSec * 220) % 360}, 100%, 62%)`
+            : activeSkin.color;
+          const skinTrail = activeSkin.trail === 'rainbow'
+            ? `hsl(${(nowSec * 220 + 60) % 360}, 100%, 65%)`
+            : activeSkin.trail;
+          const bodyColor = state.isFever ? '#ffdd00' : skinPrimary;
+
           for (let i = 0; i < player.trail.length; i++) {
             const t = player.trail[i];
             const ratio = i / player.trail.length;
             ctx.save();
-            ctx.globalAlpha = t.alpha * 0.45;
-            ctx.fillStyle = state.isFever ? '#ffdd00' : '#00f0ff';
+            ctx.globalAlpha = t.alpha * 0.42;
+            ctx.fillStyle = state.isFever ? '#ffdd00' : skinTrail;
             ctx.beginPath();
             ctx.arc(t.x, t.y, player.bodyR * ratio, 0, Math.PI * 2);
             ctx.fill();
@@ -2983,6 +3519,18 @@
           }
 
           ctx.save();
+          // 自己ベスト更新中のさりげない金色オーラリング（視界を邪魔しない細い光の輪）
+          if (state.beatBestNotified) {
+            ctx.strokeStyle = 'rgba(255, 221, 0, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#ffdd00';
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, player.bodyR + 12 + Math.sin(nowSec * 10) * 2.5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+
           ctx.strokeStyle = state.isFever ? 'rgba(255, 221, 0, 0.5)' : 'rgba(0, 240, 255, 0.28)';
           ctx.lineWidth = state.isFever ? 2.5 : 1.5;
           ctx.setLineDash([6, 6]);
@@ -2991,7 +3539,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          if (state.invulnTimer > 0) {
+          if (state.invulnTimer > 0 || state.isZuchan) {
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 3;
             ctx.globalAlpha = 0.5 + Math.sin(nowSec * 22) * 0.35;
@@ -3002,8 +3550,8 @@
           }
 
           ctx.shadowBlur = 20;
-          ctx.shadowColor = state.isFever ? '#ffdd00' : '#00f0ff';
-          ctx.fillStyle = state.isFever ? '#ffdd00' : '#00f0ff';
+          ctx.shadowColor = bodyColor;
+          ctx.fillStyle = bodyColor;
           ctx.beginPath();
           ctx.arc(player.x, player.y, player.bodyR, 0, Math.PI * 2);
           ctx.fill();
@@ -3170,6 +3718,11 @@
             rankingOverlay.classList.add('hidden');
             return;
           }
+          if (!skinOverlay.classList.contains('hidden')) {
+            e.preventDefault();
+            skinOverlay.classList.add('hidden');
+            return;
+          }
           if (!ruleOverlay.classList.contains('hidden')) {
             e.preventDefault();
             ruleOverlay.classList.add('hidden');
@@ -3243,20 +3796,34 @@
         if (e.target === ruleOverlay) ruleOverlay.classList.add('hidden');
       });
 
+      startSkinBtn.addEventListener('click', () => {
+        renderSkinModal();
+        skinOverlay.classList.remove('hidden');
+      });
+      overSkinBtn.addEventListener('click', () => {
+        renderSkinModal();
+        skinOverlay.classList.remove('hidden');
+      });
+      skinCloseBtn.addEventListener('click', () => skinOverlay.classList.add('hidden'));
+      skinOverlay.addEventListener('click', (e) => {
+        if (e.target === skinOverlay) skinOverlay.classList.add('hidden');
+      });
+
+      kanaoRankBtn.addEventListener('click', () => {
+        rankingState.scope = 'my';
+        rankingState.category = 'score';
+        tabScopeMy.classList.add('active');
+        tabScopeOnline.classList.remove('active');
+        tabCatScore.classList.add('active');
+        tabCatTime.classList.remove('active');
+        openRankingModal();
+      });
+      kanaoHomeBtn.addEventListener('click', goHome);
+
       muteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         Sound.init();
         Sound.toggleMute();
-      });
-
-      saveImgBtn.addEventListener('click', () => {
-        downloadResultImage();
-        showSubToast('📷 画像を保存しました！（保存されない場合は上の画像を長押ししてください）', true, 3200);
-      });
-
-      copyTextBtn.addEventListener('click', async () => {
-        const ok = await copyTextToClipboard(buildShareText());
-        showSubToast(ok ? '📋 結果テキストをコピーしました！' : 'コピーできませんでした', ok, 2400);
       });
 
       // 同期的に画像Fileを生成（iOS Safari等のユーザー操作判定を切らさないため）

@@ -1021,25 +1021,21 @@
       right: 0;
       bottom: env(safe-area-inset-bottom, 0px);
       width: 100%;
-      max-height: 64px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      z-index: 90;
-      pointer-events: auto;
+      align-items: flex-end;
+      z-index: 9999;
+      pointer-events: none;
     }
 
-    /* オーバーレイ広告が出た場合も高さを抑えて画面を圧迫しないように制限 */
-    body > *:not(#game-wrap):not(script):not(style) {
-      max-height: 64px !important;
-      overflow: hidden !important;
+    #ad-dock > * {
+      pointer-events: auto;
     }
 
     /* プレイ前・ゲームオーバー画面のカードが下の広告と重ならないよう下に余白を確保 */
     #start-overlay,
     #gameover-overlay {
-      padding-bottom: 76px;
+      padding-bottom: 105px;
     }
 
     /* プレイ中はゲーム画面を最前面にし、広告関連要素をすべて完全非表示 */
@@ -4136,6 +4132,7 @@
       window.addEventListener('resize', resizeCanvas);
       Sound.loadMute();
       resizeCanvas();
+      setAdsVisible(true);
       initRankingSystem();
       lastTime = performance.now();
       requestAnimationFrame(loop);

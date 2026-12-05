@@ -934,6 +934,79 @@
       box-shadow: 0 0 14px var(--magenta-glow);
     }
 
+    /* 操作感度スライダー（10段階） */
+    .sens-wrap {
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(5, 10, 24, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      text-align: left;
+    }
+
+    .sens-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sens-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .sens-val {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .sens-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .sens-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #00f0ff);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--cyan-glow);
+      cursor: pointer;
+    }
+
+    .sens-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #00f0ff);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px var(--cyan-glow);
+      cursor: pointer;
+    }
+
+    .sens-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
     /* ランキングモーダル */
     .rank-tabs {
       display: grid;
@@ -1287,76 +1360,91 @@
           <input id="player-name-input" class="name-input" type="text" maxlength="12" placeholder="未入力OK（名無しさん）" autocomplete="nickname" />
         </div>
 
+        <div class="sens-wrap">
+          <div class="sens-header">
+            <label class="sens-label" for="sensitivity-slider">🎚️ 操作感度（10段階）</label>
+            <span class="sens-val" id="sensitivity-value">Lv.5（普通）</span>
+          </div>
+          <input id="sensitivity-slider" class="sens-slider" type="range" min="1" max="10" step="1" value="5" />
+          <div class="sens-ticks">
+            <span>1（遅い）</span>
+            <span>5（普通）</span>
+            <span>10（爆速）</span>
+          </div>
+        </div>
+
         <div class="btn-stack">
-          <button id="start-btn" class="btn btn-primary" type="button">▶ プレイ開始</button>
+          <button id="start-btn" class="btn btn-primary" type="button">🔥 プレイ開始！</button>
           <div class="btn-row">
             <button id="start-rank-btn" class="btn btn-secondary" type="button">🏆 ランキング</button>
             <button id="start-skin-btn" class="btn btn-secondary" type="button">🎨 スキン</button>
           </div>
-          <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルールを見る</button>
+          <button id="start-rule-btn" class="btn btn-secondary" type="button">📖 ルール・操作方法</button>
         </div>
-        <p class="hint-small pc-only-hint">SPACE / ENTER キーでもスタートできます</p>
-        <p class="hint-small mobile-only-hint">画面のどこでも指でドラッグして操作できます</p>
+        <p class="hint-small pc-only-hint">マウス移動で回避 / SPACE・クリックで一掃ボム</p>
+        <p class="hint-small mobile-only-hint">画面ドラッグで移動 / 2本指タップで一掃ボム</p>
       </div>
     </div>
 
-    <!-- スキン選択モーダル（実績解放） -->
-    <div id="skin-overlay" class="overlay hidden" style="z-index: 35;">
+    <!-- ルール・操作説明モーダル -->
+    <div id="rule-overlay" class="overlay hidden">
       <div class="card">
-        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 4px;">🎨 自機スキン</h2>
-        <p class="subtitle" style="margin-bottom: 8px;">実績を達成して特別なオーラを解放しよう！</p>
-        <div id="skin-grid" class="skin-grid"></div>
-        <button id="skin-close-btn" class="btn btn-primary" type="button">閉じる</button>
-      </div>
-    </div>
-
-    <!-- ルールモーダル -->
-    <div id="rule-overlay" class="overlay hidden" style="z-index: 35;">
-      <div class="card">
-        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 14px;">📖 遊び方＆ルール</h2>
+        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:14px;">📖 ルール・操作方法</h2>
         <div class="guide-list">
           <div class="rule-item">
+            <span class="rule-icon">🕹️</span>
+            <span><strong>操作：</strong>PCはマウス移動、スマホは画面ドラッグで自機を動かして敵の弾・レーザーを避け続けよう！</span>
+          </div>
+          <div class="rule-item">
             <span class="rule-icon">⚡</span>
-            <span><strong style="color:#ffdd00;">かすり＆FEVER:</strong> 弾を外周リングにかすると上昇音階＆コンボ！15%で<strong>超かすり（3倍）</strong>、8連続で<strong>FEVER（スコア2倍）</strong>突入！</span>
+            <span><strong>かすり & FEVER：</strong>弾のギリギリを通ると「かすり」発生！8連続でスコア2倍の<strong>FEVER</strong>突入！</span>
           </div>
           <div class="rule-item">
             <span class="rule-icon">💥</span>
-            <span><strong style="color:#ff2a85;">一掃ボム（EMP）:</strong> 100%になったら<strong>下のボタン</strong> or <strong>2本指タップ</strong>（PCはSPACE/クリック）で発動！全弾をスコア粒子に変えて吸収！</span>
+            <span><strong>一掃ボム（EMP）：</strong>ゲージ100%で発動可能！画面の敵をすべて消してスコア粒子として吸収！</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">💎</span>
+            <span><strong>ボーナス結晶：</strong>取ると+500点＆ボム+18%！20%の確率で<strong>大当たり(+1,500点)</strong>！</span>
           </div>
           <div class="rule-item">
             <span class="rule-icon">💖</span>
-            <span><strong style="color:#ff66cc;">10秒ごとの7%奇跡:</strong> 10秒突破ごとに<strong>7%</strong>で奇跡のハートが出現！取ると全弾消去＋難易度完全リセット＋3秒無敵＋5,000点！</span>
+            <span><strong>奇跡のハート：</strong>10秒ごとに7%で出現！取ると<strong>+5,000点＆3秒無敵＆危険度Lv.1にリセット</strong>！</span>
           </div>
         </div>
         <button id="rule-close-btn" class="btn btn-primary" type="button">閉じる</button>
       </div>
     </div>
 
-    <!-- ランキングモーダル（オンライン / マイランキング × スコア部門 / 秒数部門） -->
-    <div id="ranking-overlay" class="overlay hidden" style="z-index: 36;">
+    <!-- 自機スキン選択モーダル -->
+    <div id="skin-overlay" class="overlay hidden">
       <div class="card">
-        <h2 class="title-logo" style="font-size: 1.55rem; margin-bottom: 12px;">🏆 ランキング</h2>
+        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:6px;">🎨 自機スキン</h2>
+        <p class="subtitle" style="margin-bottom:8px;">条件を達成すると新しいスキンが解放されます</p>
+        <div id="skin-grid" class="skin-grid"></div>
+        <button id="skin-close-btn" class="btn btn-primary" type="button">閉じる</button>
+      </div>
+    </div>
 
+    <!-- ランキングモーダル -->
+    <div id="ranking-overlay" class="overlay hidden">
+      <div class="card">
+        <h2 class="title-logo" style="font-size:1.55rem; margin-bottom:12px;">🏆 ランキング TOP 10</h2>
         <div class="rank-tabs">
           <button id="tab-scope-online" class="rank-tab-btn active" type="button">🌐 オンライン</button>
           <button id="tab-scope-my" class="rank-tab-btn" type="button">👤 マイランキング</button>
         </div>
-
         <div class="rank-tabs">
           <button id="tab-cat-score" class="rank-tab-btn cat active" type="button">⚡ スコア部門</button>
           <button id="tab-cat-time" class="rank-tab-btn cat" type="button">⏱️ 秒数部門</button>
         </div>
-
-        <div id="ranking-list" class="ranking-list">
-          <div class="ranking-empty">読み込み中...</div>
-        </div>
-
+        <div id="ranking-list" class="ranking-list"></div>
         <button id="ranking-close-btn" class="btn btn-primary" type="button">閉じる</button>
       </div>
     </div>
 
-    <!-- 金尾専用・隠しオーバーレイ -->
-    <div id="kanao-overlay" class="overlay hidden" style="z-index: 38;">
+    <!-- 隠しギミック：金尾専用オーバーレイ -->
+    <div id="kanao-overlay" class="overlay hidden">
       <div class="card kanao-card">
         <div class="kanao-msg">すーみ</div>
         <div class="kanao-score-box">
@@ -1470,6 +1558,8 @@
       const kanaoRankBtn = document.getElementById('kanao-rank-btn');
       const kanaoHomeBtn = document.getElementById('kanao-home-btn');
       const playerNameInput = document.getElementById('player-name-input');
+      const sensitivitySlider = document.getElementById('sensitivity-slider');
+      const sensitivityValueEl = document.getElementById('sensitivity-value');
       const startBtn = document.getElementById('start-btn');
       const startRankBtn = document.getElementById('start-rank-btn');
       const startSkinBtn = document.getElementById('start-skin-btn');
@@ -1687,56 +1777,30 @@
       const KEY_BEST_SCORE = 'void_survivor_best_score_jp';
       const KEY_MY_RANKINGS = 'void_survivor_my_rankings_jp';
       const KEY_SKIN_STATS = 'void_survivor_skin_stats_jp';
+      const KEY_SENSITIVITY = 'void_survivor_sensitivity_lv_jp';
 
+      // 10段階の操作感度テーブル（Lv.5 = 1.25 を現在の「普通」に設定）
+      const SENSITIVITY_LEVELS = [
+        { lv: 1,  val: 0.65, label: 'とても遅い' },
+        { lv: 2,  val: 0.80, label: '遅い' },
+        { lv: 3,  val: 0.95, label: 'やや遅い' },
+        { lv: 4,  val: 1.10, label: '少し遅め' },
+        { lv: 5,  val: 1.25, label: '普通' },
+        { lv: 6,  val: 1.45, label: '少し速め' },
+        { lv: 7,  val: 1.65, label: 'やや速い' },
+        { lv: 8,  val: 1.90, label: '速い' },
+        { lv: 9,  val: 2.15, label: 'かなり速い' },
+        { lv: 10, val: 2.45, label: '爆速' }
+      ];
+
+      // 実績解放スキン定義（6種類）
       const SKINS = [
-        {
-          id: 'cyan',
-          name: 'ネオンシアン',
-          color: '#00f0ff',
-          trail: '#00f0ff',
-          condText: '初期解放',
-          check: () => true
-        },
-        {
-          id: 'gold',
-          name: '黄金コア',
-          color: '#ffdd00',
-          trail: '#fbbf24',
-          condText: '20秒生存 または 5,000点達成',
-          check: (st) => st.maxTime >= 20 || st.maxScore >= 5000
-        },
-        {
-          id: 'thunder',
-          name: '雷撃スパーク',
-          color: '#a855f7',
-          trail: '#c084fc',
-          condText: '10連続かすり達成',
-          check: (st) => st.maxCombo >= 10
-        },
-        {
-          id: 'sakura',
-          name: '桜吹雪',
-          color: '#ff7eb6',
-          trail: '#fbcfe8',
-          condText: '通算5回プレイ',
-          check: (st) => st.plays >= 5
-        },
-        {
-          id: 'inferno',
-          name: '深紅インフェルノ',
-          color: '#ff3b5c',
-          trail: '#fb923c',
-          condText: '50秒生存（危険度MAX到達）',
-          check: (st) => st.maxTime >= 50
-        },
-        {
-          id: 'rainbow',
-          name: '虹色オーラ',
-          color: 'rainbow',
-          trail: 'rainbow',
-          condText: '奇跡のハートを1回取得',
-          check: (st) => st.totalHearts >= 1
-        }
+        { id: 'cyan',    name: 'サイバーシアン', color: '#00f0ff', trail: '#00f0ff', condText: '初期解放', check: () => true },
+        { id: 'gold',    name: '黄金コア',       color: '#ffdd00', trail: '#ffae00', condText: '20秒生存', check: (s) => s.maxTime >= 20 },
+        { id: 'spark',   name: '雷撃スパーク',   color: '#38bdf8', trail: '#e0f2fe', condText: '10連続かすり', check: (s) => s.maxCombo >= 10 },
+        { id: 'sakura',  name: '桜吹雪',         color: '#ff66cc', trail: '#ffd1ec', condText: '通算5回プレイ', check: (s) => s.plays >= 5 },
+        { id: 'inferno', name: '深紅インフェルノ', color: '#ff3b5c', trail: '#ff8800', condText: '50秒到達（危険度MAX）', check: (s) => s.maxTime >= 50 },
+        { id: 'rainbow', name: '虹色オーラ',     color: 'rainbow', trail: 'rainbow', condText: '奇跡のハート取得', check: (s) => s.totalHearts >= 1 }
       ];
 
       let skinStats = {
@@ -2108,14 +2172,36 @@
         sensitivity: 1.25
       };
 
+      function applySensitivityLevel(lv, save = false) {
+        const clamped = Math.max(1, Math.min(10, Math.round(Number(lv) || 5)));
+        const cfg = SENSITIVITY_LEVELS[clamped - 1] || SENSITIVITY_LEVELS[4];
+        touchControl.sensitivity = cfg.val;
+        if (sensitivitySlider) sensitivitySlider.value = String(cfg.lv);
+        if (sensitivityValueEl) sensitivityValueEl.textContent = `Lv.${cfg.lv}（${cfg.label}）`;
+        if (save) {
+          try {
+            localStorage.setItem(KEY_SENSITIVITY, String(cfg.lv));
+          } catch (_) {}
+        }
+      }
+
+      // 保存された感度設定を読み込み（未設定時はLv.5：普通）
+      try {
+        const savedSens = parseInt(localStorage.getItem(KEY_SENSITIVITY) || '5', 10);
+        applySensitivityLevel(isNaN(savedSens) ? 5 : savedSens, false);
+      } catch (_) {
+        applySensitivityLevel(5, false);
+      }
+
+      // プレイヤー & エンティティ配列
       const player = {
         x: 0,
         y: 0,
         targetX: 0,
         targetY: 0,
-        coreR: 3.8,
-        bodyR: 13,
-        grazeR: 35,
+        bodyR: 11,
+        coreR: 4.5,
+        grazeR: 34,
         trail: []
       };
 
@@ -2135,14 +2221,13 @@
       let lastResultDataUrl = '';
       let lastResultBlob = null;
 
-      // =========================================
-      // キャンバスリサイズ
-      // =========================================
+      // キャンバスリサイズ処理（#game-wrap の95%枠に合わせて描画）
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = gameWrap.getBoundingClientRect();
-        state.width = Math.max(1, Math.floor(rect.width));
-        state.height = Math.max(1, Math.floor(rect.height));
+        state.width = Math.max(200, Math.floor(rect.width));
+        state.height = Math.max(200, Math.floor(rect.height));
+
         canvas.width = Math.floor(state.width * dpr);
         canvas.height = Math.floor(state.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3745,6 +3830,11 @@
       playerNameInput.addEventListener('input', () => {
         playerNameInput.classList.remove('error');
       });
+      if (sensitivitySlider) {
+        sensitivitySlider.addEventListener('input', (e) => {
+          applySensitivityLevel(e.target.value, true);
+        });
+      }
       startBtn.addEventListener('click', startGame);
       retryBtn.addEventListener('click', startGame);
       hudHomeBtn.addEventListener('click', (e) => {

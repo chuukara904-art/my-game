@@ -618,11 +618,13 @@
       inset: 0;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       background: rgba(4, 7, 18, 0.74);
       backdrop-filter: blur(8px);
       z-index: 25;
       padding: 10px 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
@@ -644,16 +646,14 @@
     .card {
       width: 100%;
       max-width: 420px;
+      margin: auto 0;
       background: var(--panel-bg);
       border: 1px solid var(--panel-border);
       border-radius: 20px;
-      padding: 16px 16px;
+      padding: 14px 15px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 240, 255, 0.16);
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 100%;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
     }
 
@@ -851,14 +851,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
-    }
-
-    .sens-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .sens-label {
@@ -1044,7 +1037,9 @@
       width: 320px;
       min-height: 50px;
       max-width: 100%;
-      display: block;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       text-align: center;
       margin: 0 auto;
     }
@@ -1085,12 +1080,126 @@
       font-weight: 700;
     }
 
+    /* =========================================
+       ランキングモーダル用スタイル
+    ========================================= */
+    .rank-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .rank-tab-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .rank-tab-btn.active {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+
+    .rank-tab-btn.cat.active {
+      background: rgba(255, 221, 0, 0.16);
+      border-color: var(--gold);
+      color: #fff6b3;
+      box-shadow: 0 0 12px rgba(255, 221, 0, 0.32);
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 14px;
+      max-height: 46dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: left;
+      padding-right: 2px;
+    }
+
+    .ranking-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ranking-row.me {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    .ranking-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ranking-pos {
+      width: 28px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ranking-pos.top1 { font-size: 1.2rem; color: #ffdd00; }
+    .ranking-pos.top2 { font-size: 1.15rem; color: #e2e8f0; }
+    .ranking-pos.top3 { font-size: 1.15rem; color: #f59e0b; }
+
+    .ranking-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ranking-name {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ranking-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .ranking-val {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--gold);
+      text-shadow: 0 0 8px rgba(255, 221, 0, 0.45);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .ranking-empty {
@@ -1477,6 +1586,8 @@
         <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
       </div>
     </div>
+  </div><!-- /#game-wrap -->
+
   <!-- ▼ プレイ中以外は常時下に表示される320×50広告専用バー ▼ -->
   <div id="ad-dock">
     <div class="ad-inner">

@@ -1014,80 +1014,61 @@
       transform: scale(0.96);
     }
 
-    /* スマホ向けスリムバナー広告枠（320x50）※タグ未貼付時は自動で非表示 */
-    .ad-slot {
-      margin: 14px auto 0;
+    /* プレイ前・ゲームオーバー後にだけ下に表示する専用広告バー */
+    #ad-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
       width: 100%;
-      max-width: 320px;
-      min-height: 50px;
-      max-height: 54px;
+      max-height: 64px;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
+      z-index: 90;
+      pointer-events: auto;
     }
 
-    .ad-slot:empty {
-      display: none;
-      margin: 0;
-      min-height: 0;
-    }
-
-    /* オーバーレイ広告が出た場合でも画面を圧迫しないようスリムに制限 */
+    /* オーバーレイ広告が出た場合も高さを抑えて画面を圧迫しないように制限 */
     body > *:not(#game-wrap):not(script):not(style) {
-      max-height: 56px !important;
+      max-height: 64px !important;
       overflow: hidden !important;
     }
 
-    /* プレイ中はゲーム画面を最前面に固定し、広告要素をすべて画面外へ強制退避 */
-    body.is-playing #game-wrap {
-      position: relative;
-      z-index: 2147483647;
+    /* プレイ前・ゲームオーバー画面のカードが下の広告と重ならないよう下に余白を確保 */
+    #start-overlay,
+    #gameover-overlay {
+      padding-bottom: 76px;
     }
 
-    .overlay.hidden .ad-slot,
-    body.is-playing .ad-slot,
-    body.is-playing .ad-slot *,
+    /* プレイ中はゲーム画面を最前面にし、広告関連要素をすべて完全非表示 */
+    body.is-playing #game-wrap {
+      position: relative;
+      z-index: 2147483647 !important;
+    }
+
+    body.is-playing #ad-dock,
+    body.is-playing #ad-dock *,
     body.is-playing .admax-ads,
     body.is-playing [id*="admax"],
     body.is-playing [class*="admax"],
     body.is-playing [id*="shinobi"],
     body.is-playing [class*="shinobi"],
+    body.is-playing iframe[src*="shinobi"],
     body.is-playing > *:not(#game-wrap):not(script):not(style) {
       display: none !important;
       visibility: hidden !important;
       pointer-events: none !important;
       opacity: 0 !important;
-      max-height: 0 !important;
+      width: 0 !important;
       height: 0 !important;
+      max-height: 0 !important;
       overflow: hidden !important;
-      transform: translateY(200vh) !important;
+      position: fixed !important;
+      top: -9999px !important;
+      left: -9999px !important;
       z-index: -9999 !important;
-    }
-
-    .ad-slot:empty {
-      display: none;
-      margin: 0;
-      min-height: 0;
-    }
-
-    /* 非表示の画面内の広告およびプレイ中の広告（オーバーレイ広告含む）を完全非表示 */
-    .overlay.hidden .ad-slot,
-    body.is-playing .ad-slot,
-    body.is-playing .admax-ads,
-    body.is-playing [id*="admax"],
-    body.is-playing [class*="admax"],
-    body.is-playing [id*="shinobi"],
-    body.is-playing [class*="shinobi"],
-    body.is-playing > div:not(#game-wrap),
-    body.is-playing > iframe,
-    body.is-playing > ins {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      opacity: 0 !important;
     }
 
     .hint-small {
@@ -1483,13 +1464,6 @@
 
         <p class="hint-small pc-only-hint">マウス移動で回避 / SPACE・クリックで一掃ボム</p>
         <p class="hint-small mobile-only-hint">画面ドラッグで移動 / 2本指タップで一掃ボム</p>
-
-        <!-- ▼ タイトル画面下部バナー広告枠（320x50） ▼ -->
-        <div class="ad-slot" id="ad-slot-start">
-          <!-- admax -->
-          <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
-          <!-- admax -->
-        </div>
       </div>
     </div>
 
@@ -1533,13 +1507,6 @@
           </div>
         </div>
         <p class="hint-small pc-only-hint">SPACE / ENTER キーで即リトライ</p>
-
-        <!-- ▼ リザルト画面最下部バナー広告枠（320x50） ▼ -->
-        <div class="ad-slot" id="ad-slot-over">
-          <!-- admax -->
-          <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
-          <!-- admax -->
-        </div>
       </div>
     </div>
 
@@ -1611,6 +1578,13 @@
         <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
       </div>
     </div>
+  </div>
+
+  <!-- ▼ プレイ前・ゲームオーバー後にだけ表示される下部広告枠 ▼ -->
+  <div id="ad-dock">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/a950b87833e1ca84310964484abcf1fb"></script>
+    <!-- admax -->
   </div>
 
   <script type="module">
@@ -2874,34 +2848,74 @@
       // =========================================
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
-      function setAdsVisible(visible) {
-        document.body.classList.toggle('is-playing', !visible);
+      let adGuardInterval = null;
+
+      function hideSingleAdEl(el) {
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('opacity', '0', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+        el.style.setProperty('max-height', '0px', 'important');
+        el.style.setProperty('height', '0px', 'important');
+        el.style.setProperty('transform', 'translateY(200vh)', 'important');
+        el.style.setProperty('z-index', '-9999', 'important');
+      }
+
+      function restoreSingleAdEl(el) {
+        el.style.removeProperty('display');
+        el.style.removeProperty('visibility');
+        el.style.removeProperty('opacity');
+        el.style.removeProperty('pointer-events');
+        el.style.removeProperty('max-height');
+        el.style.removeProperty('height');
+        el.style.removeProperty('transform');
+        el.style.removeProperty('z-index');
+      }
+
+      function enforceHideAds() {
+        if (state.mode !== 'PLAYING') return;
         const bodyChildren = Array.from(document.body.children);
         for (const el of bodyChildren) {
           if (el === gameWrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
-          if (!visible) {
-            el.style.setProperty('display', 'none', 'important');
-            el.style.setProperty('visibility', 'hidden', 'important');
-            el.style.setProperty('opacity', '0', 'important');
-            el.style.setProperty('pointer-events', 'none', 'important');
-            el.style.setProperty('transform', 'translateY(200vh)', 'important');
-          } else {
-            el.style.removeProperty('display');
-            el.style.removeProperty('visibility');
-            el.style.removeProperty('opacity');
-            el.style.removeProperty('pointer-events');
-            el.style.removeProperty('transform');
+          hideSingleAdEl(el);
+        }
+        const extraAds = document.querySelectorAll('#ad-dock, .admax-ads, [id*="admax"], [class*="admax"], [id*="shinobi"], [class*="shinobi"], iframe[src*="shinobi"]');
+        extraAds.forEach(hideSingleAdEl);
+      }
+
+      function setAdsVisible(visible) {
+        document.body.classList.toggle('is-playing', !visible);
+        if (adGuardInterval) {
+          clearInterval(adGuardInterval);
+          adGuardInterval = null;
+        }
+        if (!visible) {
+          enforceHideAds();
+          // プレイ中に広告スクリプトが後からスタイルを書き換えて再表示してきても即座に隠す
+          adGuardInterval = setInterval(enforceHideAds, 200);
+        } else {
+          const bodyChildren = Array.from(document.body.children);
+          for (const el of bodyChildren) {
+            if (el === gameWrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+            restoreSingleAdEl(el);
           }
+          const extraAds = document.querySelectorAll('#ad-dock, .admax-ads, [id*="admax"], [class*="admax"], [id*="shinobi"], [class*="shinobi"], iframe[src*="shinobi"]');
+          extraAds.forEach(restoreSingleAdEl);
         }
       }
 
-      // プレイ中に広告スクリプトが遅延で要素を追加・再表示しても即座に隠す監視
+      // プレイ中に広告スクリプトが遅延で要素を追加・属性変更しても即座に隠す監視
       const adObserver = new MutationObserver(() => {
         if (state.mode === 'PLAYING') {
-          setAdsVisible(false);
+          enforceHideAds();
         }
       });
-      adObserver.observe(document.body, { childList: true, subtree: false });
+      adObserver.observe(document.body, {
+        childList: true,
+        subtree: false,
+        attributes: true,
+        attributeFilter: ['style', 'class']
+      });
 
       function startGame() {
         const rawName = (playerNameInput.value || '').trim();

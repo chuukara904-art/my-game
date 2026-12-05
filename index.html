@@ -1033,6 +1033,23 @@
       min-height: 0;
     }
 
+    /* 非表示の画面内の広告およびプレイ中の広告（オーバーレイ広告含む）を完全非表示 */
+    .overlay.hidden .ad-slot,
+    body.is-playing .ad-slot,
+    body.is-playing .admax-ads,
+    body.is-playing [id*="admax"],
+    body.is-playing [class*="admax"],
+    body.is-playing [id*="shinobi"],
+    body.is-playing [class*="shinobi"],
+    body.is-playing > div:not(#game-wrap),
+    body.is-playing > iframe,
+    body.is-playing > ins {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+
     .hint-small {
       margin-top: 12px;
       font-size: 0.72rem;
@@ -2826,6 +2843,7 @@
 
         // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（全ランキング対象外）
         if (rankingState.playerName === '金尾') {
+          document.body.classList.remove('is-playing');
           touchControl.activeId = null;
           state.mode = 'START';
           state.score = 1000000;
@@ -2845,6 +2863,7 @@
 
         touchControl.activeId = null;
         state.mode = 'PLAYING';
+        document.body.classList.add('is-playing');
         state.isZuchan = (rankingState.playerName === 'ずーちゃん');
         state.elapsed = 0;
         state.difficultyTime = 0;
@@ -2942,6 +2961,7 @@
       }
 
       function goHome() {
+        document.body.classList.remove('is-playing');
         touchControl.activeId = null;
         state.mode = 'START';
         orbs = [];
@@ -2962,6 +2982,7 @@
       }
 
       function triggerGameOver() {
+        document.body.classList.remove('is-playing');
         state.mode = 'GAMEOVER';
         state.gameoverLock = 0.45;
         state.displayScore = state.score;

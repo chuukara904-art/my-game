@@ -1022,26 +1022,25 @@
 
     /* プレイ中以外は常に画面下に確保される320x50広告専用バー */
     #ad-dock {
-      flex: 0 0 auto;
+      flex: 0 0 54px;
       width: 100%;
-      min-height: 54px;
-      padding: 2px 0 4px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      height: 54px;
+      padding: 2px 0;
+      display: block;
+      text-align: center;
       background: #000000;
+      overflow: hidden;
       z-index: 9999;
     }
 
     .ad-inner {
+      display: inline-block;
       width: 320px;
-      min-height: 50px;
+      height: 50px;
       max-width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      overflow: hidden;
+      vertical-align: top;
       text-align: center;
-      margin: 0 auto;
     }
 
     /* プレイ中はゲーム画面を最前面にし、広告関連要素をすべて完全非表示 */
@@ -2858,75 +2857,11 @@
       // =========================================
       // ゲーム制御（開始・ホームへ戻る・ゲームオーバー）
       // =========================================
-      let adGuardInterval = null;
-
-      function hideSingleAdEl(el) {
-        el.style.setProperty('display', 'none', 'important');
-        el.style.setProperty('visibility', 'hidden', 'important');
-        el.style.setProperty('opacity', '0', 'important');
-        el.style.setProperty('pointer-events', 'none', 'important');
-        el.style.setProperty('max-height', '0px', 'important');
-        el.style.setProperty('height', '0px', 'important');
-        el.style.setProperty('transform', 'translateY(200vh)', 'important');
-        el.style.setProperty('z-index', '-9999', 'important');
-      }
-
-      function restoreSingleAdEl(el) {
-        el.style.removeProperty('display');
-        el.style.removeProperty('visibility');
-        el.style.removeProperty('opacity');
-        el.style.removeProperty('pointer-events');
-        el.style.removeProperty('max-height');
-        el.style.removeProperty('height');
-        el.style.removeProperty('transform');
-        el.style.removeProperty('z-index');
-      }
-
-      function enforceHideAds() {
-        if (state.mode !== 'PLAYING') return;
-        const bodyChildren = Array.from(document.body.children);
-        for (const el of bodyChildren) {
-          if (el === gameWrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
-          hideSingleAdEl(el);
-        }
-        const extraAds = document.querySelectorAll('#ad-dock, .admax-ads, [id*="admax"], [class*="admax"], [id*="shinobi"], [class*="shinobi"], iframe[src*="shinobi"]');
-        extraAds.forEach(hideSingleAdEl);
-      }
-
       function setAdsVisible(visible) {
+        // 広告要素自身のインラインスタイル（width/height等）を壊さないようCSSクラスのみで制御
         document.body.classList.toggle('is-playing', !visible);
-        if (adGuardInterval) {
-          clearInterval(adGuardInterval);
-          adGuardInterval = null;
-        }
-        if (!visible) {
-          enforceHideAds();
-          // プレイ中に広告スクリプトが後からスタイルを書き換えて再表示してきても即座に隠す
-          adGuardInterval = setInterval(enforceHideAds, 200);
-        } else {
-          const bodyChildren = Array.from(document.body.children);
-          for (const el of bodyChildren) {
-            if (el === gameWrap || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
-            restoreSingleAdEl(el);
-          }
-          const extraAds = document.querySelectorAll('#ad-dock, .admax-ads, [id*="admax"], [class*="admax"], [id*="shinobi"], [class*="shinobi"], iframe[src*="shinobi"]');
-          extraAds.forEach(restoreSingleAdEl);
-        }
         requestAnimationFrame(resizeCanvas);
       }
-
-      // プレイ中に広告スクリプトが遅延で要素を追加・属性変更しても即座に隠す監視
-      const adObserver = new MutationObserver(() => {
-        if (state.mode === 'PLAYING') {
-          enforceHideAds();
-        }
-      });
-      adObserver.observe(document.body, {
-        childList: true,
-        subtree: false,
-        attributes: true,
-        attributeFilter: ['style', 'class']
-      });
 
       function startGame() {
         const rawName = (playerNameInput.value || '').trim();

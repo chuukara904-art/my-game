@@ -1609,6 +1609,13 @@
         <div class="kanao-msg">すーみ</div>
         <div class="kanao-score-box">
           <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
+          <div class="kanao-score-val">1,000,000点</div>
+        </div>
+        <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
+      </div>
+    </div>
+  </div><!-- /#game-wrap -->
+
   <!-- ▼ プレイ中以外は常時下に表示される320×50広告専用バー（タイトル用／ゲームオーバー用） ▼ -->
   <div id="ad-dock">
     <!-- タイトル画面下用 -->
@@ -3948,12 +3955,107 @@
       });
 
       // ボタン操作
-      playerNameInput.addEventListener('input', () => {
-        playerNameInput.classList.remove('error');
-      });
+      if (playerNameInput) {
+        playerNameInput.addEventListener('input', () => {
+          playerNameInput.classList.remove('error');
+        });
+      }
       if (sensitivitySlider) {
         sensitivitySlider.addEventListener('input', (e) => {
           applySensitivityLevel(e.target.value, true);
+        });
+      }
+      if (startBtn) startBtn.addEventListener('click', startGame);
+      if (retryBtn) retryBtn.addEventListener('click', startGame);
+      if (hudHomeBtn) {
+        hudHomeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goHome();
+        });
+      }
+      if (overHomeBtn) overHomeBtn.addEventListener('click', goHome);
+
+      if (startRankBtn) startRankBtn.addEventListener('click', openRankingModal);
+      if (overRankBtn) overRankBtn.addEventListener('click', openRankingModal);
+      if (rankingCloseBtn) rankingCloseBtn.addEventListener('click', () => rankingOverlay.classList.add('hidden'));
+      if (rankingOverlay) {
+        rankingOverlay.addEventListener('click', (e) => {
+          if (e.target === rankingOverlay) rankingOverlay.classList.add('hidden');
+        });
+      }
+
+      if (tabScopeOnline) {
+        tabScopeOnline.addEventListener('click', () => {
+          rankingState.scope = 'online';
+          tabScopeOnline.classList.add('active');
+          tabScopeMy.classList.remove('active');
+          if (!rankingState.cloudReady && ONLINE_RANKING_API_URL) {
+            fetchExternalOnlineRanking();
+          } else {
+            renderRankingList();
+          }
+        });
+      }
+      if (tabScopeMy) {
+        tabScopeMy.addEventListener('click', () => {
+          rankingState.scope = 'my';
+          tabScopeMy.classList.add('active');
+          tabScopeOnline.classList.remove('active');
+          renderRankingList();
+        });
+      }
+      if (tabCatScore) {
+        tabCatScore.addEventListener('click', () => {
+          rankingState.category = 'score';
+          tabCatScore.classList.add('active');
+          tabCatTime.classList.remove('active');
+          renderRankingList();
+        });
+      }
+      if (tabCatTime) {
+        tabCatTime.addEventListener('click', () => {
+          rankingState.category = 'time';
+          tabCatTime.classList.add('active');
+          tabCatScore.classList.remove('active');
+          renderRankingList();
+        });
+      }
+
+      if (startRuleBtn) startRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
+      if (overRuleBtn) overRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
+      if (ruleCloseBtn) ruleCloseBtn.addEventListener('click', () => ruleOverlay.classList.add('hidden'));
+      if (ruleOverlay) {
+        ruleOverlay.addEventListener('click', (e) => {
+          if (e.target === ruleOverlay) ruleOverlay.classList.add('hidden');
+        });
+      }
+
+      if (startSkinBtn) {
+        startSkinBtn.addEventListener('click', () => {
+          renderSkinModal();
+          skinOverlay.classList.remove('hidden');
+        });
+      }
+      if (overSkinBtn) {
+        overSkinBtn.addEventListener('click', () => {
+          renderSkinModal();
+          skinOverlay.classList.remove('hidden');
+        });
+      }
+      if (skinCloseBtn) skinCloseBtn.addEventListener('click', () => skinOverlay.classList.add('hidden'));
+      if (skinOverlay) {
+        skinOverlay.addEventListener('click', (e) => {
+          if (e.target === skinOverlay) skinOverlay.classList.add('hidden');
+        });
+      }
+
+      if (kanaoHomeBtn) kanaoHomeBtn.addEventListener('click', goHome);
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          Sound.init();
+          Sound.toggleMute();
         });
       }
       startBtn.addEventListener('click', startGame);

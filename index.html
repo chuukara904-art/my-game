@@ -1725,7 +1725,7 @@
     <!-- 金尾専用ストップ画面 -->
     <div id="kanao-overlay" class="overlay hidden">
       <div class="card kanao-card">
-        <div class="kanao-msg">すーみ</div>
+        <div class="kanao-msg">ラララ</div>
         <div class="kanao-score-box">
           <div class="kanao-score-label">特別スコア（ランキング対象外）</div>
           <div class="kanao-score-val">1,000,000点</div>
@@ -1819,6 +1819,7 @@
       const slotBoxEl = document.getElementById('slot-box');
       const slotNumberEl = document.getElementById('slot-number');
       const slotLabelEl = document.getElementById('slot-label');
+
       const playerNameInput = document.getElementById('player-name-input');
       const sensitivitySlider = document.getElementById('sensitivity-slider');
       const sensitivityValueEl = document.getElementById('sensitivity-value');
@@ -1855,24 +1856,43 @@
       const resultCardPreview = document.getElementById('result-card-preview');
 
       // =========================================
-      // 称号ランク定義（序盤からテンポよく昇格する15段階）
+      // 称号ランク定義（0秒〜300秒まで全33段階）
       // =========================================
       const RANKS = [
-        { time: 0,   name: '見習い',         color: '#cbd5e1', bonus: 0 },
-        { time: 5,   name: '生存者',         color: '#7df9ff', bonus: 200 },
-        { time: 10,  name: 'チャレンジャー', color: '#00f0ff', bonus: 300 },
-        { time: 15,  name: '熟練者',         color: '#34d399', bonus: 400 },
-        { time: 20,  name: 'エース',         color: '#a3e635', bonus: 500 },
-        { time: 26,  name: '達人',           color: '#ffdd00', bonus: 700 },
-        { time: 32,  name: '超人',           color: '#fbbf24', bonus: 900 },
-        { time: 40,  name: '極限の覇者',     color: '#fb923c', bonus: 1200 },
-        { time: 48,  name: '異次元の回避師', color: '#f472b6', bonus: 1500 },
-        { time: 56,  name: '伝説',           color: '#e879f9', bonus: 2000 },
-        { time: 65,  name: '英雄',           color: '#c084fc', bonus: 2500 },
-        { time: 75,  name: '覚醒者',         color: '#38bdf8', bonus: 3000 },
-        { time: 88,  name: '神域',           color: '#fde047', bonus: 4000 },
-        { time: 100, name: '絶対王者',       color: '#ff4d79', bonus: 5000 },
-        { time: 120, name: '宇宙の真理',     color: '#ffffff', bonus: 10000 }
+        { time: 0,   name: '見習い',           color: '#cbd5e1', bonus: 0 },
+        { time: 5,   name: '生存者',           color: '#7df9ff', bonus: 200 },
+        { time: 10,  name: 'チャレンジャー',   color: '#00f0ff', bonus: 300 },
+        { time: 15,  name: '熟練者',           color: '#34d399', bonus: 400 },
+        { time: 20,  name: 'エース',           color: '#a3e635', bonus: 500 },
+        { time: 26,  name: '達人',             color: '#ffdd00', bonus: 700 },
+        { time: 32,  name: '超人',             color: '#fbbf24', bonus: 900 },
+        { time: 40,  name: '極限の覇者',       color: '#fb923c', bonus: 1200 },
+        { time: 48,  name: '異次元の回避師',   color: '#f472b6', bonus: 1500 },
+        { time: 56,  name: '伝説',             color: '#e879f9', bonus: 2000 },
+        { time: 65,  name: '英雄',             color: '#c084fc', bonus: 2500 },
+        { time: 75,  name: '覚醒者',           color: '#38bdf8', bonus: 3000 },
+        { time: 88,  name: '神域',             color: '#fde047', bonus: 4000 },
+        { time: 100, name: '絶対王者',         color: '#ff4d79', bonus: 5000 },
+        { time: 110, name: '星屑の支配者',     color: '#67e8f9', bonus: 6000 },
+        { time: 120, name: '宇宙の真理',       color: '#ffffff', bonus: 7000 },
+        { time: 130, name: '銀河の守護神',     color: '#818cf8', bonus: 8000 },
+        { time: 140, name: '時空の超越者',     color: '#a78bfa', bonus: 9000 },
+        { time: 150, name: '光速の幻影',       color: '#22d3ee', bonus: 10000 },
+        { time: 160, name: '無敗の覇王',       color: '#fb7185', bonus: 11000 },
+        { time: 170, name: '天界の剣聖',       color: '#fcd34d', bonus: 12000 },
+        { time: 180, name: '次元崩壊の目撃者', color: '#f43f5e', bonus: 13000 },
+        { time: 190, name: '永劫のサバイバー', color: '#34d399', bonus: 14000 },
+        { time: 200, name: '虚無を統べる者',   color: '#c084fc', bonus: 15000 },
+        { time: 210, name: '星海の大帝',       color: '#38bdf8', bonus: 16000 },
+        { time: 220, name: '因果律の破壊者',   color: '#fb923c', bonus: 17000 },
+        { time: 230, name: '万象の観測者',     color: '#a3e635', bonus: 18000 },
+        { time: 240, name: '終焉を超えし者',   color: '#f472b6', bonus: 20000 },
+        { time: 250, name: '不滅の絶対神',     color: '#ffdd00', bonus: 22000 },
+        { time: 260, name: '深淵の創造主',     color: '#e879f9', bonus: 24000 },
+        { time: 270, name: '無限の彼方へ',     color: '#00f0ff', bonus: 26000 },
+        { time: 280, name: '神話の終着点',     color: '#fda4af', bonus: 28000 },
+        { time: 290, name: '全知全能の極み',   color: '#fef08a', bonus: 30000 },
+        { time: 300, name: '極限の創造神',     color: '#ffffff', bonus: 50000 }
       ];
 
       // =========================================
@@ -3052,8 +3072,8 @@
 
         Sound.init();
 
-        // 隠しギミック：名前が「金尾」の場合は大文字で「すーみ」表示＋100万点（全ランキング対象外）
-        if (rankingState.playerName === '金尾') {
+        // 隠しギミック：名前が「走り本」の場合は大文字で「ラララ」表示＋100万点（全ランキング対象外）
+        if (rankingState.playerName === '走り本') {
           setAdsVisible(true, 'start');
           touchControl.activeId = null;
           state.mode = 'START';
@@ -3075,7 +3095,7 @@
         touchControl.activeId = null;
         state.mode = 'SLOT';
         setAdsVisible(false);
-        state.isZuchan = (rankingState.playerName === 'ずーちゃん');
+        state.isZuchan = (rankingState.playerName === '無敵8');
         state.elapsed = 0;
         state.difficultyTime = 0;
         state.score = 0;
@@ -3182,7 +3202,7 @@
         if (slotOverlay) slotOverlay.classList.remove('hidden');
 
         if (state.isZuchan) {
-          showSubToast('🛡️ ずーちゃん無敵モード！（ボムを押すと終了 / ランキング対象外）', true, 3000);
+          showSubToast('🛡️ 無敵8モード！（ボムを押すと終了 / ランキング対象外）', true, 3000);
         }
       }
 

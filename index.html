@@ -262,6 +262,19 @@
       background: rgba(255, 42, 133, 0.16);
     }
 
+    .pill.heart-rate {
+      color: #ff99cc;
+      border-color: rgba(255, 102, 204, 0.55);
+      background: rgba(255, 102, 204, 0.14);
+    }
+
+    .pill.heart-rate.hot {
+      color: #ffdd00;
+      border-color: rgba(255, 221, 0, 0.85);
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.28), rgba(255, 221, 0, 0.28));
+      box-shadow: 0 0 12px rgba(255, 221, 0, 0.45);
+    }
+
     /* かすりコンボ＆FEVERバッジ */
     #combo-box {
       padding: 4px 12px 6px;
@@ -641,6 +654,111 @@
     #ranking-overlay,
     #kanao-overlay {
       z-index: 45;
+    }
+
+    /* 開幕2秒間の中央スロット抽選オーバーレイ */
+    #slot-overlay {
+      z-index: 50;
+      align-items: center;
+      background: rgba(4, 7, 18, 0.78);
+    }
+
+    .slot-box {
+      width: min(88vw, 340px);
+      padding: 24px 18px 22px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, rgba(20, 32, 72, 0.96), rgba(6, 10, 26, 0.96));
+      border: 2px solid rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 38px rgba(0, 240, 255, 0.35), 0 20px 55px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .slot-box.spinning {
+      animation: slotPulse 0.14s infinite alternate;
+    }
+
+    @keyframes slotPulse {
+      from { transform: scale(0.99); }
+      to { transform: scale(1.02); }
+    }
+
+    .slot-box.settled {
+      transform: scale(1.06);
+    }
+
+    .slot-box.tier-7 {
+      border-color: var(--gold);
+      box-shadow: 0 0 42px rgba(255, 221, 0, 0.65), 0 0 80px rgba(255, 42, 133, 0.35);
+    }
+
+    .slot-box.tier-8 {
+      border-color: #ffffff;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.34), rgba(255, 221, 0, 0.32), rgba(0, 240, 255, 0.34)), rgba(8, 13, 30, 0.96);
+      box-shadow: 0 0 48px rgba(255, 221, 0, 0.85), 0 0 85px rgba(255, 102, 204, 0.7);
+    }
+
+    .slot-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #a5f3fc;
+      margin-bottom: 10px;
+    }
+
+    .slot-reel {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 112px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(2, 5, 16, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .slot-number {
+      font-size: 4.1rem;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 0 22px var(--cyan-glow);
+      transition: transform 0.12s ease;
+    }
+
+    .slot-box.tier-7 .slot-number {
+      color: var(--gold);
+      text-shadow: 0 0 26px var(--gold-glow), 0 0 44px rgba(255, 160, 0, 0.75);
+    }
+
+    .slot-box.tier-8 .slot-number {
+      background: linear-gradient(90deg, #ff66cc, #ffdd00, #00f0ff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 221, 0, 0.95));
+      transform: scale(1.12);
+    }
+
+    .slot-label {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #e2e8f0;
+      min-height: 1.5em;
+    }
+
+    .slot-box.tier-7 .slot-label {
+      color: #fff6b3;
+      text-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .slot-box.tier-8 .slot-label {
+      color: #ffffff;
+      text-shadow: 0 0 16px #ff66cc, 0 0 24px #ffdd00;
     }
 
     .card {
@@ -1399,6 +1517,7 @@
         <div class="status-pills">
           <span class="pill rank" id="hud-rank">見習い</span>
           <span class="pill threat" id="hud-threat">危険度: Lv.1</span>
+          <span class="pill heart-rate" id="hud-heart-rate">💖 抽選中...</span>
         </div>
         <div class="rank-progress-wrap" id="rank-progress-wrap">
           <span class="rank-next-label" id="rank-next-label">次: 生存者 まで 5.0秒</span>
@@ -1569,7 +1688,7 @@
           </div>
           <div class="rule-item">
             <span class="rule-icon">💖</span>
-            <span><strong>7%の奇跡ハート：</strong>10秒ごとに7%で出現！取ると<strong>+5,000点・3秒無敵・危険度Lv.1に完全リセット</strong>！</span>
+            <span><strong>奇跡のハート（5〜8%）：</strong>開始時にスロットで出現率が決定！10秒ごとの抽選で当たると<strong>+5,000点・3秒無敵・危険度Lv.1に完全リセット</strong>！</span>
           </div>
         </div>
         <button id="rule-close-btn" class="btn btn-primary" type="button">とじる</button>
@@ -1612,6 +1731,17 @@
           <div class="kanao-score-val">1,000,000点</div>
         </div>
         <button id="kanao-home-btn" class="btn btn-primary" type="button">🏠 ホームへ戻る</button>
+      </div>
+    </div>
+
+    <!-- 開幕2秒間の中央スロット抽選オーバーレイ -->
+    <div id="slot-overlay" class="overlay hidden">
+      <div class="slot-box" id="slot-box">
+        <div class="slot-title">🎰 10秒ごとの奇跡ハート確率</div>
+        <div class="slot-reel">
+          <div class="slot-number" id="slot-number">💖 7%</div>
+        </div>
+        <div class="slot-label" id="slot-label">抽選中...</div>
       </div>
     </div>
   </div><!-- /#game-wrap -->
@@ -1662,6 +1792,7 @@
       const hudTime = document.getElementById('hud-time');
       const hudRank = document.getElementById('hud-rank');
       const hudThreat = document.getElementById('hud-threat');
+      const hudHeartRate = document.getElementById('hud-heart-rate');
       const rankNextLabel = document.getElementById('rank-next-label');
       const rankProgressFill = document.getElementById('rank-progress-fill');
       const comboBox = document.getElementById('combo-box');
@@ -1684,6 +1815,10 @@
       const rankingOverlay = document.getElementById('ranking-overlay');
       const kanaoOverlay = document.getElementById('kanao-overlay');
       const kanaoHomeBtn = document.getElementById('kanao-home-btn');
+      const slotOverlay = document.getElementById('slot-overlay');
+      const slotBoxEl = document.getElementById('slot-box');
+      const slotNumberEl = document.getElementById('slot-number');
+      const slotLabelEl = document.getElementById('slot-label');
       const playerNameInput = document.getElementById('player-name-input');
       const sensitivitySlider = document.getElementById('sensitivity-slider');
       const sensitivityValueEl = document.getElementById('sensitivity-value');
@@ -2246,7 +2381,7 @@
       // ゲーム状態 & エンティティ配列
       // =========================================
       const state = {
-        mode: 'START', // 'START' | 'PLAYING' | 'GAMEOVER'
+        mode: 'START', // 'START' | 'SLOT' | 'PLAYING' | 'GAMEOVER'
         width: 0,
         height: 0,
         elapsed: 0,
@@ -2263,6 +2398,12 @@
         rankIndex: 0,
         threatLevel: 1,
         nextHeartCheck: 10,
+        heartProb: 0.07,
+        heartSlotFinalPct: 7,
+        heartSlotTimer: 0,
+        heartSlotHoldTimer: 0,
+        heartSlotTickTimer: 0,
+        heartSlotDisplayIdx: 0,
         heartCount: 0,
         invulnTimer: 0,
         isZuchan: false,
@@ -2613,7 +2754,7 @@
         hudThreat.classList.remove('high');
         hudTime.classList.remove('danger');
 
-        showMainBanner('💖 7%の奇跡発動！ +5,000点 & 3秒無敵', '状態完全リセット！', true, 2400);
+        showMainBanner(`💖 ${state.heartSlotFinalPct}%の奇跡発動！ +5,000点 & 3秒無敵`, '状態完全リセット！', true, 2400);
       }
 
       // =========================================
@@ -2734,7 +2875,7 @@
 
       function buildShareText(includeUrl = true) {
         const rankName = RANKS[state.rankIndex].name;
-        const heartTxt = state.heartCount > 0 ? ` / 💖7%奇跡ハート×${state.heartCount}` : '';
+        const heartTxt = state.heartCount > 0 ? ` / 💖奇跡ハート×${state.heartCount}` : '';
         const gameUrl = getGameUrl();
         const urlPart = (includeUrl && gameUrl) ? `\n👇プレイはこちらから！\n${gameUrl}` : '';
         return `ネオン耐久ゲーム「極限サバイバル」で ${state.elapsed.toFixed(2)}秒 生き残りました！（スコア: ${state.score.toLocaleString()}点 / 称号: ${rankName} / 最大${state.maxCombo}連続かすり${heartTxt}）🔥⚡${urlPart}\n#極限サバイバル #ブラウザゲーム`;
@@ -2858,7 +2999,7 @@
         g.font = '900 30px "Noto Sans JP", sans-serif';
         g.fillText(`⚡ 最大連続かすり：${state.maxCombo}回`, 74, 505);
         g.fillStyle = '#ff66cc';
-        g.fillText(`💖 7%奇跡ハート：${state.heartCount}回`, 560, 505);
+        g.fillText(`💖 奇跡ハート(${state.heartSlotFinalPct}%)：${state.heartCount}回`, 560, 505);
 
         // フッターハッシュタグ
         g.fillStyle = '#94a3b8';
@@ -2881,6 +3022,27 @@
         document.body.classList.toggle('is-playing', !visible);
         document.body.classList.toggle('is-gameover', visible && adSlotMode === 'gameover');
         requestAnimationFrame(resizeCanvas);
+      }
+
+      // プレイ開始時の奇跡ハート出現率を抽選（7%・8%が出やすい「いい確率」配分）
+      // 5%: 15% / 6%: 25% / 7%: 35% / 8%: 25%
+      function rollHeartRatePct() {
+        const r = Math.random();
+        if (r < 0.15) return 5;
+        if (r < 0.40) return 6;
+        if (r < 0.75) return 7;
+        return 8;
+      }
+
+      function updateHeartRatePill(pct, spinning = false) {
+        if (!hudHeartRate) return;
+        if (spinning) {
+          hudHeartRate.textContent = `🎰 💖 ${pct}%`;
+          hudHeartRate.classList.remove('hot');
+        } else {
+          hudHeartRate.textContent = `💖 ハート: ${pct}%`;
+          hudHeartRate.classList.toggle('hot', pct >= 7);
+        }
       }
 
       function startGame() {
@@ -2911,7 +3073,7 @@
         }
 
         touchControl.activeId = null;
-        state.mode = 'PLAYING';
+        state.mode = 'SLOT';
         setAdsVisible(false);
         state.isZuchan = (rankingState.playerName === 'ずーちゃん');
         state.elapsed = 0;
@@ -2929,6 +3091,12 @@
         state.rankIndex = 0;
         state.threatLevel = 1;
         state.nextHeartCheck = 10;
+        state.heartSlotFinalPct = rollHeartRatePct();
+        state.heartProb = state.heartSlotFinalPct / 100;
+        state.heartSlotTimer = 1.45;
+        state.heartSlotHoldTimer = 0.65;
+        state.heartSlotTickTimer = 0;
+        state.heartSlotDisplayIdx = Math.floor(Math.random() * 4);
         state.heartCount = 0;
         state.invulnTimer = 1.0;
         state.beatBestNotified = false;
@@ -2992,9 +3160,9 @@
         rankProgressFill.style.width = '0%';
         hudThreat.textContent = '危険度: Lv.1';
         hudThreat.classList.remove('high');
+        updateHeartRatePill(5, true);
         bestApproach.classList.remove('show');
         mainBanner.classList.remove('show');
-
         updateComboUI();
         updateEMPUI();
 
@@ -3003,6 +3171,15 @@
         ruleOverlay.classList.add('hidden');
         kanaoOverlay.classList.add('hidden');
         hudHomeBtn.classList.remove('hidden');
+
+        // 中央スロット演出の初期化＆表示（この間プレイは一時停止）
+        if (slotBoxEl) {
+          slotBoxEl.classList.remove('settled', 'tier-7', 'tier-8');
+          slotBoxEl.classList.add('spinning');
+        }
+        if (slotNumberEl) slotNumberEl.textContent = '💖 5%';
+        if (slotLabelEl) slotLabelEl.textContent = '確率スロット回転中...';
+        if (slotOverlay) slotOverlay.classList.remove('hidden');
 
         if (state.isZuchan) {
           showSubToast('🛡️ ずーちゃん無敵モード！（ボムを押すと終了 / ランキング対象外）', true, 3000);
@@ -3026,6 +3203,7 @@
         gameoverOverlay.classList.add('hidden');
         ruleOverlay.classList.add('hidden');
         kanaoOverlay.classList.add('hidden');
+        if (slotOverlay) slotOverlay.classList.add('hidden');
         startOverlay.classList.remove('hidden');
         refreshBestUI();
       }
@@ -3139,6 +3317,82 @@
           ft.y += ft.vy * dt;
           ft.life -= dt * 1.25;
           if (ft.life <= 0) floatTexts.splice(i, 1);
+        }
+
+        // 開幕2秒間の中央スロット抽選中（プレイ進行・タイマー・敵出現は一時停止）
+        if (state.mode === 'SLOT') {
+          const slotCandidates = [5, 6, 7, 8];
+          if (state.heartSlotTimer > 0) {
+            state.heartSlotTimer -= rawDt;
+            state.heartSlotTickTimer -= rawDt;
+
+            if (state.heartSlotTimer > 0) {
+              if (state.heartSlotTickTimer <= 0) {
+                // 回転→徐々に減速するスロット感
+                state.heartSlotTickTimer =
+                  state.heartSlotTimer > 0.75 ? 0.055 :
+                  state.heartSlotTimer > 0.35 ? 0.095 : 0.145;
+                state.heartSlotDisplayIdx = (state.heartSlotDisplayIdx + 1) % slotCandidates.length;
+                const displayPct = slotCandidates[state.heartSlotDisplayIdx];
+                if (slotNumberEl) slotNumberEl.textContent = `💖 ${displayPct}%`;
+                updateHeartRatePill(displayPct, true);
+                Sound.playReachTick(displayPct >= 7);
+              }
+            } else {
+              // スロット停止＆ドーパミン確定演出！
+              const pct = state.heartSlotFinalPct;
+              if (slotNumberEl) slotNumberEl.textContent = `💖 ${pct}%`;
+              if (slotBoxEl) {
+                slotBoxEl.classList.remove('spinning');
+                slotBoxEl.classList.add('settled');
+                if (pct === 8) slotBoxEl.classList.add('tier-8');
+                else if (pct === 7) slotBoxEl.classList.add('tier-7');
+              }
+              updateHeartRatePill(pct, false);
+
+              const cx = state.width / 2;
+              const cy = state.height / 2;
+              if (pct === 8) {
+                if (slotLabelEl) slotLabelEl.textContent = '🌟 超絶好調!! 神回確定!!';
+                Sound.playJackpot();
+                vibrate([30, 20, 60]);
+                triggerShake(10, 0.28);
+                state.rainbowFlash = 0.75;
+                spawnParticles(cx, cy, '#ffdd00', 30, 1.45);
+                spawnParticles(cx, cy, '#ff66cc', 24, 1.35);
+                shockwaves.push({ x: cx, y: cy, r: 24, maxR: Math.hypot(state.width, state.height) * 0.65, color: '#ffdd00', life: 1 });
+              } else if (pct === 7) {
+                if (slotLabelEl) slotLabelEl.textContent = '🔥 激アツ!! チャンス到来！';
+                Sound.playRankUp();
+                vibrate([20, 15, 35]);
+                triggerShake(6, 0.18);
+                state.flashAlpha = 0.32;
+                state.flashColor = '#ffdd00';
+                spawnParticles(cx, cy, '#ffdd00', 22, 1.25);
+                shockwaves.push({ x: cx, y: cy, r: 20, maxR: Math.hypot(state.width, state.height) * 0.5, color: '#ffdd00', life: 1 });
+              } else if (pct === 6) {
+                if (slotLabelEl) slotLabelEl.textContent = '✨ 好調！さあ生き残れ！';
+                Sound.playCrystal();
+                vibrate(15);
+                state.flashAlpha = 0.2;
+                state.flashColor = '#00f0ff';
+                spawnParticles(cx, cy, '#00f0ff', 14, 1.0);
+              } else {
+                if (slotLabelEl) slotLabelEl.textContent = '⚡ 通常モード！腕でねじ伏せろ！';
+                Sound.playCrystal();
+                vibrate(10);
+                spawnParticles(cx, cy, '#ff66cc', 10, 0.9);
+              }
+            }
+          } else {
+            // 確定結果を見せる余韻のあと、ゲームプレイ開始！
+            state.heartSlotHoldTimer -= rawDt;
+            if (state.heartSlotHoldTimer <= 0) {
+              if (slotOverlay) slotOverlay.classList.add('hidden');
+              state.mode = 'PLAYING';
+            }
+          }
+          return;
         }
 
         if (state.mode !== 'PLAYING') return;
@@ -3256,17 +3510,17 @@
           rankNextLabel.classList.add('soon');
         }
 
-        // 10秒ごとの7%奇跡抽選：0.85秒のリーチ（タメ）演出を上部トーストで実行
+        // 10秒ごとの奇跡抽選：0.85秒のリーチ（タメ）演出を上部トーストで実行
         if (state.elapsed >= state.nextHeartCheck && state.reachTimer <= 0) {
           state.reachMilestone = state.nextHeartCheck;
           state.nextHeartCheck += 10;
-          state.reachWin = Math.random() < 0.07;
+          state.reachWin = Math.random() < state.heartProb;
           // 当選時は100%激アツ、ハズレでも25%で期待度高のフェイク演出
           state.reachHot = state.reachWin || Math.random() < 0.25;
           state.reachTimer = 0.85;
           state.reachTickTimer = 0;
           showSubToast(
-            state.reachHot ? `🔥 ${state.reachMilestone}秒突破！ 奇跡抽選【激アツ!!】` : `🎰 ${state.reachMilestone}秒突破！ 7%奇跡抽選中...`,
+            state.reachHot ? `🔥 ${state.reachMilestone}秒突破！ 奇跡抽選【激アツ!!】` : `🎰 ${state.reachMilestone}秒突破！ ${state.heartSlotFinalPct}%奇跡抽選中...`,
             state.reachHot ? 'reach-hot' : 'reach',
             1000
           );
@@ -4058,77 +4312,6 @@
           Sound.toggleMute();
         });
       }
-      startBtn.addEventListener('click', startGame);
-      retryBtn.addEventListener('click', startGame);
-      hudHomeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goHome();
-      });
-      overHomeBtn.addEventListener('click', goHome);
-
-      startRankBtn.addEventListener('click', openRankingModal);
-      overRankBtn.addEventListener('click', openRankingModal);
-      rankingCloseBtn.addEventListener('click', () => rankingOverlay.classList.add('hidden'));
-      rankingOverlay.addEventListener('click', (e) => {
-        if (e.target === rankingOverlay) rankingOverlay.classList.add('hidden');
-      });
-
-      tabScopeOnline.addEventListener('click', () => {
-        rankingState.scope = 'online';
-        tabScopeOnline.classList.add('active');
-        tabScopeMy.classList.remove('active');
-        if (!rankingState.cloudReady && ONLINE_RANKING_API_URL) {
-          fetchExternalOnlineRanking();
-        } else {
-          renderRankingList();
-        }
-      });
-      tabScopeMy.addEventListener('click', () => {
-        rankingState.scope = 'my';
-        tabScopeMy.classList.add('active');
-        tabScopeOnline.classList.remove('active');
-        renderRankingList();
-      });
-      tabCatScore.addEventListener('click', () => {
-        rankingState.category = 'score';
-        tabCatScore.classList.add('active');
-        tabCatTime.classList.remove('active');
-        renderRankingList();
-      });
-      tabCatTime.addEventListener('click', () => {
-        rankingState.category = 'time';
-        tabCatTime.classList.add('active');
-        tabCatScore.classList.remove('active');
-        renderRankingList();
-      });
-
-      startRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
-      overRuleBtn.addEventListener('click', () => ruleOverlay.classList.remove('hidden'));
-      ruleCloseBtn.addEventListener('click', () => ruleOverlay.classList.add('hidden'));
-      ruleOverlay.addEventListener('click', (e) => {
-        if (e.target === ruleOverlay) ruleOverlay.classList.add('hidden');
-      });
-
-      startSkinBtn.addEventListener('click', () => {
-        renderSkinModal();
-        skinOverlay.classList.remove('hidden');
-      });
-      overSkinBtn.addEventListener('click', () => {
-        renderSkinModal();
-        skinOverlay.classList.remove('hidden');
-      });
-      skinCloseBtn.addEventListener('click', () => skinOverlay.classList.add('hidden'));
-      skinOverlay.addEventListener('click', (e) => {
-        if (e.target === skinOverlay) skinOverlay.classList.add('hidden');
-      });
-
-      kanaoHomeBtn.addEventListener('click', goHome);
-
-      muteBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        Sound.init();
-        Sound.toggleMute();
-      });
 
       // 同期的に画像Fileを生成（iOS Safari等のユーザー操作判定を切らさないため）
       function getResultImageFile() {
